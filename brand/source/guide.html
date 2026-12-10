@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hengtai Raytech Brand Guidelines</title>
+<style>
+@font-face { font-family: 'Stack Sans Notch'; font-weight: 400 700; src: url('../../assets/fonts/stack-sans-notch-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Outfit'; font-weight: 400 600; src: url('../../assets/fonts/outfit-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Noto Sans SC'; font-weight: 700; src: url('fonts/sc-700.ttf'); }
+@font-face { font-family: 'Oswald'; font-weight: 500; src: url('fonts/latin-500.ttf'); }
+
+@page { size: 297mm 210mm; margin: 0; }
+:root {
+  --blue: #0368C8; --sky: #0496E2; --wnavy: #004696; --ink: #051230;
+  --accent: #4EA3F0; --pale: #B7CCE4; --blush: #EEF4FB;
+  --head: 'Stack Sans Notch', 'Helvetica Neue', Arial, sans-serif;
+  --body: 'Outfit', 'Helvetica Neue', Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: var(--body); color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; font-size: 10.5pt; line-height: 1.45; }
+h1, h2, h3 { font-family: var(--head); font-weight: 600; letter-spacing: -0.04em; line-height: .95; margin: 0; }
+p { margin: 0 0 8px; }
+
+.page { position: relative; width: 297mm; height: 210mm; overflow: hidden; page-break-after: always; background: var(--blush); }
+.page:last-child { page-break-after: auto; }
+/* framed column with hatched gutters, as on the website */
+.page::before { content: ''; position: absolute; inset: 0; background-image: repeating-linear-gradient(45deg, var(--ink) 0 .6px, transparent .6px 4px); opacity: .10; }
+.frame { position: absolute; top: 0; bottom: 0; left: 14mm; right: 14mm; background: var(--blush); border-left: .6pt solid var(--ink); border-right: .6pt solid var(--ink); padding: 15mm 14mm 13mm; display: flex; flex-direction: column; }
+.page--ink { background: var(--ink); color: var(--blush); }
+.page--ink::before { opacity: 0; }
+.page--ink .frame { background: var(--ink); border-color: rgba(78,163,240,.35); }
+.page--blue { background: var(--blue); color: #fff; }
+.page--blue .frame { background: var(--blue); }
+.page--blue::before { background-image: repeating-linear-gradient(45deg, #fff 0 .6px, transparent .6px 4px); opacity: .14; }
+
+.folio { position: absolute; left: 14mm; right: 14mm; bottom: 5mm; padding: 0 14mm; display: flex; justify-content: space-between; font-size: 7.5pt; letter-spacing: .02em; opacity: .7; }
+.eyebrow { font-size: 9pt; font-weight: 500; margin-bottom: 4mm; display: flex; gap: 3mm; align-items: center; }
+.eyebrow b { display: inline-grid; place-items: center; min-width: 7mm; height: 5mm; padding: 0 1.4mm; border: .6pt solid currentColor; font-weight: 500; font-size: 8pt; }
+.title { font-size: 34pt; margin-bottom: 6mm; }
+.lede { font-size: 12pt; font-weight: 500; max-width: 150mm; }
+.small { font-size: 8.5pt; }
+.muted { opacity: .72; }
+.grid { display: grid; gap: 6mm; }
+.cell { border: .6pt solid var(--ink); background: #fff; position: relative; }
+.label { font-size: 8pt; font-weight: 500; letter-spacing: .01em; }
+.mono { font-family: 'SFMono-Regular', Menlo, Consolas, monospace; font-size: 8pt; }
+.rule { border-top: .6pt solid currentColor; margin: 5mm 0; opacity: .5; }
+.center { display: grid; place-items: center; }
+ul.clean { list-style: none; padding: 0; margin: 0; }
+ul.clean li { padding: 2.2mm 0; border-top: .6pt solid rgba(5,18,48,.25); }
+.page--ink ul.clean li { border-color: rgba(78,163,240,.3); }
+.do, .dont { font-size: 8pt; font-weight: 600; display: flex; gap: 2mm; align-items: center; }
+.do::before { content: '✓'; display: inline-grid; place-items: center; width: 4.2mm; height: 4.2mm; border-radius: 50%; background: #1d8a4e; color: #fff; font-size: 7pt; }
+.dont::before { content: '✕'; display: inline-grid; place-items: center; width: 4.2mm; height: 4.2mm; border-radius: 50%; background: #c62f2f; color: #fff; font-size: 7pt; }
+</style>
+</head>
+<body>
+
+<!-- 1 COVER -->
+<section class="page page--ink">
+  <div class="frame" style="justify-content: space-between;">
+    <div class="eyebrow" style="color: var(--accent)">Brand guidelines &nbsp;·&nbsp; Version 1.0 &nbsp;·&nbsp; December 2026</div>
+    <div style="display:flex; align-items:flex-end; justify-content:space-between; gap: 12mm;">
+      <div>
+        <h1 style="font-size: 64pt; color: var(--blush);">Hengtai Raytech<br><span style="color: var(--accent)">brand guide</span></h1>
+        <p class="lede" style="margin-top: 8mm; color: var(--blush);">The logo, colour, type and graphic language that make Hengtai Raytech recognisable, and the rules for using them.</p>
+      </div>
+      <img src="../logo/primary/svg/hengtai-raytech-primary-fullcolour-reversed.svg" style="width: 66mm; flex: none;" alt="">
+    </div>
+    <div style="display:flex; justify-content:space-between; font-size: 9pt; color: var(--accent);">
+      <span>Capability, owned.</span><span>hengtairaytech.com</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 CONTENTS -->
+<section class="page">
+  <div class="frame">
+    <div class="eyebrow"><b>00</b> Contents</div>
+    <div class="grid" style="grid-template-columns: 1.1fr 1fr; gap: 16mm; flex: 1;">
+      <div>
+        <h2 class="title">How to use<br>this guide</h2>
+        <p class="lede">Use this guide when you make anything that carries the Hengtai Raytech name: documents, decks, signage, vehicles, uniforms, social posts, packaging and the website.</p>
+        <p style="margin-top: 6mm; max-width: 130mm;">It comes with a logo kit. Every lockup is supplied in six colourways, as SVG and PDF for design and print, and as transparent PNG for office and web use. Always start from those files. Do not copy the logo out of a website or a document.</p>
+        <p style="max-width: 130mm;">If a use is not covered here, choose the simplest option that keeps the logo clear and the blue recognisable.</p>
+      </div>
+      <ul class="clean" style="align-self: end; font-size: 11pt;">
+        <li><b>01</b>&nbsp;&nbsp; Brand at a glance</li>
+        <li><b>02</b>&nbsp;&nbsp; Logo anatomy</li>
+        <li><b>03</b>&nbsp;&nbsp; Logo versions</li>
+        <li><b>04</b>&nbsp;&nbsp; Clear space and minimum size</li>
+        <li><b>05</b>&nbsp;&nbsp; Colourways</li>
+        <li><b>06</b>&nbsp;&nbsp; Backgrounds and photography</li>
+        <li><b>07</b>&nbsp;&nbsp; Logo misuse</li>
+        <li><b>08</b>&nbsp;&nbsp; Colour palette</li>
+        <li><b>09</b>&nbsp;&nbsp; Colour pairings and accessibility</li>
+        <li><b>10</b>&nbsp;&nbsp; Typography</li>
+        <li><b>11</b>&nbsp;&nbsp; Graphic elements</li>
+        <li><b>12</b>&nbsp;&nbsp; Applications</li>
+        <li><b>13</b>&nbsp;&nbsp; Logo kit contents</li>
+      </ul>
+    </div>
+  </div>
+  <div class="folio"><span>Hengtai Raytech · Brand guidelines</span><span>02</span></div>
+</section>
+
+<!-- 3 AT A GLANCE -->
+<section class="page page--blue">
+  <div class="frame">
+    <div class="eyebrow"><b>01</b> Brand at a glance</div>
+    <h2 class="title" style="font-size: 54pt;">Capability,<br>owned.</h2>
+    <p class="lede" style="max-width: 175mm;">Hengtai Raytech is a Nigerian defence industry partner. It designs, builds and deploys SAR sensing, orbital payloads and autonomous ground robotics, with local production, technology transfer and a skilled workforce in Nigeria.</p>
+    <div class="grid" style="grid-template-columns: repeat(3, 1fr); margin-top: auto; gap: 0;">
+      <div style="border-top: .6pt solid #fff; padding: 4mm 6mm 0 0;">
+        <h3 style="font-size: 16pt; margin-bottom: 3mm;">Precise</h3>
+        <p class="small">Clean geometry, one clear blue and plenty of space. Nothing is decorative for its own sake.</p>
+      </div>
+      <div style="border-top: .6pt solid #fff; padding: 4mm 6mm 0;">
+        <h3 style="font-size: 16pt; margin-bottom: 3mm;">Sovereign</h3>
+        <p class="small">Built here, kept here. Words and images show capability that Nigeria owns and operates.</p>
+      </div>
+      <div style="border-top: .6pt solid #fff; padding: 4mm 0 0 6mm;">
+        <h3 style="font-size: 16pt; margin-bottom: 3mm;">Direct</h3>
+        <p class="small">Short sentences and plain claims, as in "Build here. Keep it here." Say what the system does.</p>
+      </div>
+    </div>
+  </div>
+  <div class="folio"><span>Hengtai Raytech · Brand guidelines</span><span>03</span></div>
+</section>
+
+<!-- 4 ANATOMY -->
+<section class="page">
+  <div class="frame">
+    <div class="eyebrow"><b>02</b> Logo anatomy</div>
+    <div class="grid" style="grid-template-columns: 1fr 1.25fr; gap: 14mm; flex: 1;">
+      <div>
+        <h2 class="title">One mark,<br>two languages</h2>
+        <p>The primary logo stacks four parts on one centre line. Their sizes and spacing are fixed: always use the supplied files and never rebuild the logo.</p>
+        <ul class="clean" style="margin-top: 6mm;">
+          <li><b>A&nbsp; Roof mark.</b> A faceted chevron in Hengtai Blue and Ray Sky. Every diagonal shares one angle.</li>
+          <li><b>B&nbsp; Chinese name.</b> 恒泰睿科, set as a heavy sans in Wordmark Navy.</li>
+          <li><b>C&nbsp; English name.</b> HENGTAI RAYTECH, a condensed capital wordmark set to the same width as the Chinese name.</li>
+          <li><b>D&nbsp; Base chevron.</b> An inverted chevron that closes the lockup and points the mark back to its centre.</li>
+        </ul>
+      </div>
+      <div class="cell center" style="padding: 10mm;">
+        <div style="position: relative; width: 120mm;">
+          <img src="../logo/primary/svg/hengtai-raytech-primary-fullcolour.svg" style="width: 100%;" alt="">
+          <div style="position:absolute; left:-9mm; top: 0; height: 35%; border-left: .6pt solid var(--ink);"></div>
+          <span class="label" style="position:absolute; left:-15mm; top: 13%;">A</span>
+          <div style="position:absolute; left:-9mm; top: 37.5%; height: 26%; border-left: .6pt solid var(--ink);"></div>
+          <span class="label" style="position:absolute; left:-15mm; top: 48%;">B</span>
+          <div style="position:absolute; left:-9mm; top: 67%; height: 11%; border-left: .6pt solid var(--ink);"></div>
+          <span class="label" style="position:absolute; left:-15mm; top: 70%;">C</span>
+          <div style="position:absolute; left:-9mm; top: 84%; height: 16%; border-left: .6pt solid var(--ink);"></div>
+          <span class="label" style="position:absolute; left:-15mm; top: 89%;">D</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="folio"><span>Hengtai Raytech · Brand guidelines</span><span>04</span></div>
+</section>
+
+<!-- 5 VERSIONS -->
+<section class="page">
+  <div class="frame">
+    <div class="eyebrow"><b>03</b> Logo versions</div>
+    <h2 class="title">Three lockups</h2>
+    <div class="grid" style="grid-template-columns: 1fr 1.6fr 1fr; flex: 1;">
+      <div style="display:flex; flex-direction:column; gap: 4mm;">
+        <div class="cell center" style="flex:1;"><img src="../logo/primary/svg/hengtai-raytech-primary-fullcolour.svg" style="width: 52mm;" alt=""></div>
+        <div style="min-height: 22mm;"><h3 style="font-size: 14pt; margin-bottom: 2mm;">Primary</h3><p class="small">The default. Use it whenever there is room: covers, signage, uniforms, vehicles, the website footer.</p></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap: 4mm;">
+        <div class="cell center" style="flex:1;"><img src="../logo/horizontal/svg/hengtai-raytech-horizontal-fullcolour.svg" style="width: 88mm;" alt=""></div>
+        <div style="min-height: 22mm;"><h3 style="font-size: 14pt; margin-bottom: 2mm;">Horizontal</h3><p class="small">For wide, short spaces: letterheads, email signatures, website headers, slide footers and banners.</p></div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap: 4mm;">
+        <div class="cell center" style="flex:1;"><img src="../logo/symbol/svg/hengtai-raytech-symbol-fullcolour.svg" style="width: 44mm;" alt=""></div>
+        <div style="min-height: 22mm;"><h3 style="font-size: 14pt; margin-bottom: 2mm;">Symbol</h3><p class="small">For app icons, social avatars, favicons and equipment markings, where the name already appears nearby or space is very small.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="folio"><span>Hengtai Raytech · Brand guidelines</span><span>05</span></div>
+</section>
+
+<!-- 6 CLEAR SPACE -->
+<section class="page">
+  <div class="frame">
+    <div class="eyebrow"><b>04</b> Clear space and minimum size</div>
+    <div class="grid" style="grid-template-columns: 1.3fr 1fr; gap: 14mm; flex: 1;">
+      <div class="cell center" style="background: #fff;">
+        <!-- X = height of the English name, about 10% of the logo height -->
+        <div style="position: relative; padding: 6.7mm; outline: .6pt dashed var(--blue); outline-offset: 0;">
+          <div style="position:absolute; inset: 0; background: repeating-linear-gradient(45deg, rgba(3,104,200,.16) 0 .6px, transparent .6px 3px);"></div>
+          <div style="position: relative; background: #fff;"><img src="../logo/primary/svg/hengtai-raytech-primary-fullcolour.svg" style="width: 80mm; display:block;" alt=""></div>
+          <span class="label" style="position:absolute; top: 1.4mm; left: 50%; transform: translateX(-50%); color: var(--blue);">X</span>
+          <span class="label" style="position:absolute; bottom: 1.4mm; left: 50%; transform: translateX(-50%); color: var(--blue);">X</span>
+          <span class="label" style="position:absolute; left: 2mm; top: 50%; transform: translateY(-50%); color: var(--blue);">X</span>
+          <span class="label" style="position:absolute; right: 2mm; top: 50%; transform: translateY(-50%); color: var(--blue);">X</span>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column;">
+        <h2 class="title">Give it room</h2>
+        <p>Keep a clear zone of <b>X</b> on every side. X is the height of the capital letters in HENGTAI RAYTECH. No text, edge, image detail or other logo may enter it.</p>
+        <p>The same rule applies to the horizontal lockup. For the symbol on its own, X is one eighth of the symbol's width.</p>
+        <div class="rule"></div>
+        <h3 style="font-size: 14pt; margin-bottom: 3mm;">Minimum sizes</h3>
+        <table style="border-collapse: collapse; width: 100%; font-size: 9pt;">
+          <tr style="border-bottom: .6pt solid rgba(5,18,48,.25);"><th style="text-align:left; padding: 2mm 0;">Lockup</th><th style="text-align:left;">Print (width)</th><th style="text-align:left;">Screen (width)</th></tr>
+          <tr style="border-bottom: .6pt solid rgba(5,18,48,.25);"><td style="padding: 2mm 0;">Primary</td><td>25 mm</td><td>100 px</td></tr>
+          <tr style="border-bottom: .6pt solid rgba(5,18,48,.25);"><td style="padding: 2mm 0;">Horizontal</td><td>40 mm</td><td>160 px</td></tr>
+          <tr><td style="padding: 2mm 0;">Symbol</td><td>8 mm</td><td>24 px</td></tr>
+        </table>
+        <p class="small muted" style="margin-top: 4mm;">Below these sizes the English name stops being readable. Use the symbol instead.</p>
+      </div>
+    </div>
+  </div>
+  <div class="folio"><span>Hengtai Raytech · Brand guidelines</span><span>06</span></div>
+</section>
+
+<!-- 7 COLOURWAYS -->
+<section class="page">
+  <div class="frame">
+    <div class="eyebrow"><b>05</b> Colourways</div>
+    <h2 class="title">Six colourways</h2>
+    <div class="grid" style="grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr 1fr; flex: 1; gap: 5mm;">
+      <div style="display:flex; flex-direction:column; gap:2mm;"><div class="cell center" style="flex:1; background:#fff;"><img src="../logo/primary/svg/hengtai-raytech-primary-fullcolour.svg" style="height: 30mm;" alt=""></div><span class="label">Full colour · default, on white and light backgrounds</span></div>
+      <div style="display:flex; flex-direction:column; gap:2mm;"><div class="cell center" style="flex:1; background:var(--ink);"><img src="../logo/primary/svg/hengtai-raytech-primary-fullcolour-reversed.svg" style="height: 30mm;" alt=""></div><span class="label">Full colour reversed · on Deep Navy and dark photos</span></div>
+      <div style="display:flex; flex-direction:column; gap:2mm;"><div class="cell center" style="flex:1; background:var(--blue);"><img src="../logo/primary/svg/hengtai-raytech-primary-white.svg" style="height: 30mm;" alt=""></div><span class="label">White · on Hengtai Blue and mid-tone backgrounds</span></div>
+      <div style="display:flex; flex-direction:column; gap:2mm;"><div class="cell center" style="flex:1; background:var(--blush);"><img src="../logo/primary/svg/hengtai-raytech-primary-navy.svg" style="height: 30mm;" alt=""></div><span class="label">Navy · one-colour print, embroidery, stamps</span></div>
+      <div style="display:flex; flex-direction:column; gap:2mm;"><div class="cell center" style="flex:1; background:#fff;"><img src="../logo/primary/svg/hengtai-raytech-primary-blue.svg" style="height: 30mm;" alt=""></div><span class="label">Blue · one-colour print in Hengtai Blue</span></div>
+      <div style="display:flex; flex-direction:column; gap:2mm;"><div class="cell center" style="flex:1; background:#fff;"><img src="../logo/primary/svg/hengtai-raytech-primary-black.svg" style="height: 30mm;" alt=""></div><span class="label">Black · fax, newsprint, laser engraving, forms</span></div>
+    </div>
+  </div>
+  <div class="folio"><span>Hengtai Raytech · Brand guidelines</span><span>07</span></div>
+</section>
+
+<!-- 8 BACKGROUNDS -->
+<section class="page">
+  <div class="frame">
+    <div class="eyebrow"><b>06</b> Backgrounds and photography</div>
+    <h2 class="title">Pick the version for the background</h2>
+    <div class="grid" style="grid-template-columns: repeat(4, 1fr); flex: 1; gap: 5mm;">
+      <div style="display:flex; flex-direction:column; gap:2mm;"><div class="cell center" style="flex:1; background:var(--blush);"><img src="../logo/primary/svg/hengtai-raytech-primary-fullcolour.svg" style="width: 34mm;" alt=""></div><span class="do">Off-white · full colour</span></div>
+      <div style="display:flex; flex-direction:column; gap:2mm;"><div class="cell center" style="flex:1; background:var(--pale);"><img src="../logo/primary/svg/hengtai-raytech-primary-navy.svg" style="width: 34mm;" alt=""></div><span class="do">Pale Blue · navy</span></div>
+      <div style="display:flex; flex-direction:column; gap:2mm;"><div class="cell center" style="flex:1; background:var(--blue);"><img src="../logo/primary/svg/hengtai-raytech-primary-white.svg" style="width: 34mm;" alt=""></div><span class="do">Hengtai Blue · white</span></div>
+      <div style="display:flex; flex-direction:column; gap:2mm;"><div class="cell center" style="flex:1; background:var(--ink);"><img src="../logo/primary/svg/hengtai-raytech-primary-fullcolour-reversed.svg" style="width: 34mm;" alt=""></div><span class="do">Deep Navy · full colour reversed</span></div>
+      <div style="display:flex; flex-direction:column; gap:2mm; grid-column: span 2;"><div class="cell" style="flex:1; background: url('../../assets/img/about-satellite-960.jpg') center/cover;"><div style="position:absolute; left: 6mm; top: 6mm; padding: 4mm 5mm; background: var(--ink);"><img src="../logo/horizontal/svg/hengtai-raytech-horizontal-fullcolour-reversed.svg" style="width: 46mm; display:block;" alt=""></div></div><span class="do">On busy imagery, place the logo on a solid Deep Navy panel</span></div>
+      <div style="display:flex; flex-direction:column; gap:2mm; grid-column: span 2;"><div class="cell" style="flex:1; background: linear-gradient(90deg, rgba(5,18,48,.92) 0 40%, rgba(5,18,48,0) 75%), url('../../assets/img/operations.jpg') center/cover;"><img src="../logo/horizontal/svg/hengtai-raytech-horizontal-white.svg" style="position:absolute; left: 6mm; top: 50%; transform: translateY(-50%); width: 50mm;" alt=""></div><span class="do">Or on a calm, dark area of the photo, darkened with a navy gradient</span></div>
+    </div>
+  </div>
+  <div class="folio"><span>Hengtai Raytech · Brand guidelines</span><span>08</span></div>
+</section>
+
+<!-- 9 MISUSE -->
+<section class="page">
+  <div class="frame">
+    <div class="eyebrow"><b>07</b> Logo misuse</div>
+    <h2 class="title">Never alter the logo</h2>
+    <div class="grid" style="grid-template-columns: repeat(4, 1fr); grid-template-rows: 1fr 1fr; flex: 1; gap: 5mm;">
+      <div style="display:flex; flex-direction:column; gap:2mm;"><div class="cell center" style="flex:1; overflow:hidden;"><img src="../logo/primary/svg/hengtai-raytech-primary-fullcolour.svg" style="height: 24mm; width: 46mm;" alt=""></div><span class="dont">Do not stretch or squash</span></div>
+      <div style="display:flex; flex-direction:column; gap:2mm;"><div class="cell center" style="flex:1; overflow:hidden;"><img src="../logo/primary/svg/hengtai-raytech-primary-fullcolour.svg" style="height: 26mm; filter: hue-rotate(150deg) saturate(1.4);" alt=""></div><span class="dont">Do not recolour</span></div>
+      <div style="display:flex; flex-direction:column; gap:2mm;"><div class="cell center" style="flex:1; overflow:hidden;"><img src="../logo/primary/svg/hengtai-raytech-primary-fullcolour.svg" style="height: 26mm; transform: rotate(-14deg);" alt=""></div><span class="dont">Do not rotate or tilt</span></div>
+      <div style="display:flex; flex-direction:column; gap:2mm;"><div class="cell center" style="flex:1; overflow:hidden;"><img src="../logo/primary/svg/hengtai-raytech-primary-fullcolour.svg" style="height: 26mm; filter: drop-shadow(1.2mm 1.4mm 1mm rgba(0,0,0,.55)) drop-shadow(0 0 2mm #4EA3F0);" alt=""></div><span class="dont">Do not add shadows, glows or bevels</span></div>
+      <div style="display:flex; flex-direction:column; gap:2mm;"><div class="cell center" style="flex:1; overflow:hidden; background: var(--sky);"><img src="../logo/primary/svg/hengtai-raytech-primary-fullcolour.svg" style="height: 26mm;" alt=""></div><span class="dont">Do not use on low-contrast colours</span></div>
+      <div style="display:flex; flex-direction:column; gap:2mm;"><div class="cell center" style="flex:1; overflow:hidden; background: url('../../assets/img/missions/aoi-abuja.jpg') center/cover;"><img src="../logo/primary/svg/hengtai-raytech-primary-fullcolour.svg" style="height: 26mm;" alt=""></div><span class="dont">Do not place on busy images</span></div>
+      <div style="display:flex; flex-direction:column; gap:2mm;"><div class="cell center" style="flex:1; overflow:hidden;"><div style="display:flex; align-items:center; gap: 3mm;"><img src="../logo/symbol/svg/hengtai-raytech-symbol-fullcolour.svg" style="height: 12mm;" alt=""><span style="font-family: Georgia, serif; font-style: italic; font-size: 13pt; color: var(--wnavy);">Hengtai Raytech</span></div></div><span class="dont">Do not retype the name or swap fonts</span></div>
+      <div style="display:flex; flex-direction:column; gap:2mm;"><div class="cell center" style="flex:1; overflow:hidden;"><div style="display:flex; flex-direction: column; align-items:center; gap: 1mm;"><img src="../logo/horizontal/svg/hengtai-raytech-horizontal-fullcolour.svg" style="height: 11mm; clip-path: inset(0 0 0 34%); margin-left: -18mm;" alt=""><img src="../logo/symbol/svg/hengtai-raytech-symbol-fullcolour.svg" style="height: 9mm; transform: scaleY(-1);" alt=""></div></div><span class="dont">Do not rearrange, flip or crop parts</span></div>
+    </div>
+  </div>
+  <div class="folio"><span>Hengtai Raytech · Brand guidelines</span><span>09</span></div>
+</section>
+
+<!-- 10 PALETTE -->
+<section class="page">
+  <div class="frame">
+    <div class="eyebrow"><b>08</b> Colour palette</div>
+    <h2 class="title">Blue first</h2>
+    <div class="grid" style="grid-template-columns: 1.3fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 4mm; flex: 1;">
+      <div class="cell" style="grid-row: span 2; background: var(--blue); color:#fff; padding: 6mm; display:flex; flex-direction:column; justify-content:flex-end; border-color: var(--blue);">
+        <h3 style="font-size: 22pt; margin-bottom: 4mm;">Hengtai Blue</h3>
+        <div class="mono" style="font-size: 9pt; line-height: 1.7;">HEX #0368C8<br>RGB 3 104 200<br>CMYK 99 48 0 22</div>
+        <p class="small" style="margin-top: 4mm;">The lead colour: logo core, website bands, buttons, highlights.</p>
+      </div>
+      <div class="cell" style="background: var(--sky); color:#fff; padding: 5mm; display:flex; flex-direction:column; justify-content:flex-end; border-color: var(--sky);"><h3 style="font-size: 14pt; margin-bottom: 2mm;">Ray Sky</h3><div class="mono" style="line-height:1.6;">#0496E2 · RGB 4 150 226<br>CMYK 98 34 0 11</div><p class="small" style="margin: 2mm 0 0;">Logo highlights and the gradient's light end.</p></div>
+      <div class="cell" style="background: var(--wnavy); color:#fff; padding: 5mm; display:flex; flex-direction:column; justify-content:flex-end; border-color: var(--wnavy);"><h3 style="font-size: 14pt; margin-bottom: 2mm;">Wordmark Navy</h3><div class="mono" style="line-height:1.6;">#004696 · RGB 0 70 150<br>CMYK 100 53 0 41</div><p class="small" style="margin: 2mm 0 0;">The logo's lettering and one-colour logo.</p></div>
+      <div class="cell" style="background: var(--ink); color: var(--blush); padding: 5mm; display:flex; flex-direction:column; justify-content:flex-end;"><h3 style="font-size: 14pt; margin-bottom: 2mm;">Deep Navy</h3><div class="mono" style="line-height:1.6;">#051230 · RGB 5 18 48<br>CMYK 90 63 0 81</div><p class="small" style="margin: 2mm 0 0;">Body text, dark bands, rules and frames.</p></div>
+      <div class="grid" style="grid-template-rows: repeat(3, 1fr); gap: 3mm;">
+        <div class="cell" style="background: var(--accent); padding: 2.6mm 4mm; border-color: var(--accent);"><b style="font-size: 9pt;">Signal Accent</b><div class="mono">#4EA3F0 · RGB 78 163 240 · CMYK 68 32 0 6</div></div>
+        <div class="cell" style="background: var(--pale); padding: 2.6mm 4mm;"><b style="font-size: 9pt;">Pale Blue</b><div class="mono">#B7CCE4 · RGB 183 204 228 · CMYK 20 11 0 11</div></div>
+        <div class="cell" style="background: var(--blush); padding: 2.6mm 4mm;"><b style="font-size: 9pt;">Off-white</b><div class="mono">#EEF4FB · RGB 238 244 251 · CMYK 5 3 0 2</div></div>
+      </div>
+    </div>
+    <p class="small muted" style="margin-top: 4mm;">CMYK values are converted from the screen colours and are a starting point. Ask the printer for a proof, and agree a Pantone match with them for spot-colour jobs.</p>
+  </div>
+  <div class="folio"><span>Hengtai Raytech · Brand guidelines</span><span>10</span></div>
+</section>
+
+<!-- 11 PAIRINGS -->
+<section class="page">
+  <div class="frame">
+    <div class="eyebrow"><b>09</b> Colour pairings and accessibility</div>
+    <div class="grid" style="grid-template-columns: 1fr 1.25fr; gap: 14mm; flex: 1;">
+      <div style="display:flex; flex-direction:column;">
+        <h2 class="title">Balance and contrast</h2>
+        <p>Most layouts are light, with Off-white or white pages, Deep Navy text and one strong band of Hengtai Blue. Use Ray Sky and Signal Accent only in small amounts.</p>
+        <div style="display:flex; height: 16mm; margin-top: 8mm; border: .6pt solid var(--ink);">
+          <div style="flex: 45; background: var(--blush);"></div>
+          <div style="flex: 25; background: var(--ink);"></div>
+          <div style="flex: 20; background: var(--blue);"></div>
+          <div style="flex: 6; background: var(--pale);"></div>
+          <div style="flex: 4; background: var(--accent);"></div>
+        </div>
+        <div class="small" style="display:flex; margin-top: 2mm;">
+          <span style="flex:45">Off-white / white 45%</span><span style="flex:25">Deep Navy 25%</span><span style="flex:20">Blue 20%</span><span style="flex:10; white-space: nowrap;">Tints 10%</span>
+        </div>
+        <p class="small muted" style="margin-top: auto;">Contrast ratios are calculated with the WCAG 2.2 formula. 4.5:1 is the minimum for body text and 3:1 for large text (24 px and up, or 19 px bold).</p>
+      </div>
+      <table style="border-collapse: collapse; width: 100%; font-size: 9.5pt; align-self: start;">
+        <tr style="border-bottom: .6pt solid var(--ink);"><th style="text-align:left; padding: 2.4mm 0;">Pairing</th><th style="text-align:left;">Sample</th><th style="text-align:right;">Ratio</th><th style="text-align:left; padding-left: 5mm;">Use for</th></tr>
+        <tr style="border-bottom: .6pt solid rgba(5,18,48,.2);"><td style="padding: 2.2mm 0;">Off-white on Deep Navy</td><td><span style="background:var(--ink); color:var(--blush); padding: .6mm 2mm;">Aa</span></td><td style="text-align:right;">16.7</td><td style="padding-left:5mm;">Any text</td></tr>
+        <tr style="border-bottom: .6pt solid rgba(5,18,48,.2);"><td style="padding: 2.2mm 0;">Deep Navy on Pale Blue</td><td><span style="background:var(--pale); color:var(--ink); padding: .6mm 2mm;">Aa</span></td><td style="text-align:right;">11.2</td><td style="padding-left:5mm;">Any text</td></tr>
+        <tr style="border-bottom: .6pt solid rgba(5,18,48,.2);"><td style="padding: 2.2mm 0;">White on Wordmark Navy</td><td><span style="background:var(--wnavy); color:#fff; padding: .6mm 2mm;">Aa</span></td><td style="text-align:right;">9.1</td><td style="padding-left:5mm;">Any text</td></tr>
+        <tr style="border-bottom: .6pt solid rgba(5,18,48,.2);"><td style="padding: 2.2mm 0;">Signal Accent on Deep Navy</td><td><span style="background:var(--ink); color:var(--accent); padding: .6mm 2mm;">Aa</span></td><td style="text-align:right;">6.9</td><td style="padding-left:5mm;">Any text</td></tr>
+        <tr style="border-bottom: .6pt solid rgba(5,18,48,.2);"><td style="padding: 2.2mm 0;">White on Hengtai Blue</td><td><span style="background:var(--blue); color:#fff; padding: .6mm 2mm;">Aa</span></td><td style="text-align:right;">5.5</td><td style="padding-left:5mm;">Any text</td></tr>
+        <tr style="border-bottom: .6pt solid rgba(5,18,48,.2);"><td style="padding: 2.2mm 0;">Hengtai Blue on Off-white</td><td><span style="background:var(--blush); color:var(--blue); padding: .6mm 2mm; border: .6pt solid rgba(5,18,48,.2);">Aa</span></td><td style="text-align:right;">5.0</td><td style="padding-left:5mm;">Any text, links</td></tr>
+        <tr style="border-bottom: .6pt solid rgba(5,18,48,.2);"><td style="padding: 2.2mm 0;">Deep Navy on Hengtai Blue</td><td><span style="background:var(--blue); color:var(--ink); padding: .6mm 2mm;">Aa</span></td><td style="text-align:right;">3.4</td><td style="padding-left:5mm;">Large text only</td></tr>
+        <tr><td style="padding: 2.2mm 0;">White on Ray Sky</td><td><span style="background:var(--sky); color:#fff; padding: .6mm 2mm;">Aa</span></td><td style="text-align:right;">3.2</td><td style="padding-left:5mm;">Large text only</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="folio"><span>Hengtai Raytech · Brand guidelines</span><span>11</span></div>
+</section>
+
+<!-- 12 TYPOGRAPHY -->
+<section class="page">
+  <div class="frame">
+    <div class="eyebrow"><b>10</b> Typography</div>
+    <div class="grid" style="grid-template-columns: 1fr 1fr; gap: 12mm; flex: 1;">
+      <div style="display:flex; flex-direction:column;">
+        <span class="label muted">Headings · Stack Sans Notch SemiBold</span>
+        <div style="font-family: var(--head); font-weight: 600; font-size: 70pt; letter-spacing: -0.045em; line-height: .9; margin: 4mm 0 5mm;">Aa Bb<br>Rr 01</div>
+        <p class="small">Use for headlines, numbers and short statements. Set tight: letter-spacing −4.5%, line height 0.92–1.0. Sentence case, no full stop on single-line headings.</p>
+        <div class="rule"></div>
+        <span class="label muted">Body · Outfit Regular and Medium</span>
+        <p style="font-size: 13pt; font-weight: 500; margin-top: 3mm;">Hengtai Raytech designs, builds and deploys MiniSAR drone radar, SmartSat-X satellite payloads and X30/M20 ground robots in Nigeria.</p>
+        <p class="small">Use for paragraphs, captions, labels and interface text. Line height 1.45. Medium (500) for lead paragraphs and labels.</p>
+      </div>
+      <div style="display:flex; flex-direction:column;">
+        <span class="label muted">Type scale (website)</span>
+        <div style="border-top: .6pt solid var(--ink); margin-top: 3mm;">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; padding: 2mm 0; border-bottom: .6pt solid rgba(5,18,48,.2);"><span style="font-family: var(--head); font-weight:600; font-size: 34pt; letter-spacing: -0.045em; line-height:1;">Display</span><span class="mono">48–104 px</span></div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; padding: 2mm 0; border-bottom: .6pt solid rgba(5,18,48,.2);"><span style="font-family: var(--head); font-weight:600; font-size: 24pt; letter-spacing: -0.045em; line-height:1;">Title</span><span class="mono">38–64 px</span></div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; padding: 2mm 0; border-bottom: .6pt solid rgba(5,18,48,.2);"><span style="font-family: var(--head); font-weight:600; font-size: 16pt; letter-spacing: -0.04em;">Card heading</span><span class="mono">22–26 px</span></div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; padding: 2mm 0; border-bottom: .6pt solid rgba(5,18,48,.2);"><span style="font-weight:500; font-size: 12pt;">Lead paragraph</span><span class="mono">17 px · 500</span></div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; padding: 2mm 0; border-bottom: .6pt solid rgba(5,18,48,.2);"><span style="font-size: 10.5pt;">Body text</span><span class="mono">16 px · 400</span></div>
+          <div style="display:flex; justify-content:space-between; align-items:baseline; padding: 2mm 0; border-bottom: .6pt solid rgba(5,18,48,.2);"><span style="font-weight:500; font-size: 9pt;">Eyebrow and label</span><span class="mono">15 px · 500</span></div>
+        </div>
+        <div class="rule"></div>
+        <span class="label muted">Chinese text · Noto Sans SC Bold</span>
+        <p style="font-family: 'Noto Sans SC'; font-weight: 700; font-size: 20pt; margin: 2mm 0 2mm; color: var(--wnavy);">恒泰睿科 · 主权能力</p>
+        <p class="small">When Office fonts are all that is available, use <b>Arial</b> for both headings and body text, and <b>Microsoft YaHei</b> for Chinese. All three typefaces above are free under the SIL Open Font License.</p>
+      </div>
+    </div>
+  </div>
+  <div class="folio"><span>Hengtai Raytech · Brand guidelines</span><span>12</span></div>
+</section>
+
+<!-- 13 GRAPHIC ELEMENTS -->
+<section class="page">
+  <div class="frame">
+    <div class="eyebrow"><b>11</b> Graphic elements</div>
+    <h2 class="title">Frames, hatching and blue duotone</h2>
+    <div class="grid" style="grid-template-columns: repeat(4, 1fr); gap: 5mm; flex: 1;">
+      <div style="display:flex; flex-direction:column; gap: 3mm;">
+        <div class="cell" style="flex:1; background: repeating-linear-gradient(45deg, rgba(5,18,48,.28) 0 .6px, transparent .6px 4px), var(--blush);"><div style="position:absolute; top:0; bottom:0; left: 22%; right: 22%; background: var(--blush); border-left: .6pt solid var(--ink); border-right: .6pt solid var(--ink);"></div></div>
+        <h3 style="font-size: 12pt;">Framed column</h3>
+        <p class="small" style="min-height: 18mm;">Content sits in a centred column between two hairline rules. The gutters outside are filled with 45° hatching.</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap: 3mm;">
+        <div class="cell" style="flex:1; background: var(--blue); border-color: var(--blue); padding: 5mm; color:#fff;">
+          <div style="display:inline-grid; place-items:center; min-width: 8mm; height: 6mm; border: .6pt solid #fff; font-size: 8pt;">01</div>
+          <div style="font-family: var(--head); font-weight: 600; font-size: 17pt; letter-spacing:-0.045em; line-height: 1; margin-top: 18mm;">Area of<br>interest</div>
+        </div>
+        <h3 style="font-size: 12pt;">Numbered cards</h3>
+        <p class="small" style="min-height: 18mm;">Steps and services are numbered 01, 02, 03 in a small outlined tag, with a short heading set low in the card.</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap: 3mm;">
+        <div class="cell" style="flex:1; background: url('../../assets/img/missions/delivery-sar.jpg') center/cover;"></div>
+        <h3 style="font-size: 12pt;">Blue duotone imagery</h3>
+        <p class="small" style="min-height: 18mm;">Photos are graded to a blue duotone, Deep Navy shadows to Off-white highlights, so mixed sources look like one set.</p>
+      </div>
+      <div style="display:flex; flex-direction:column; gap: 3mm;">
+        <div class="cell" style="flex:1; background: var(--ink); overflow:hidden;"><img src="../../assets/img/earth-700.png" style="position:absolute; width: 130%; left: -15%; top: 8%;" alt=""></div>
+        <h3 style="font-size: 12pt;">Dithered Earth</h3>
+        <p class="small" style="min-height: 18mm;">A dithered, blue-tinted Earth is used as a hero image on dark bands. Credit NASA where it is used.</p>
+      </div>
+    </div>
+  </div>
+  <div class="folio"><span>Hengtai Raytech · Brand guidelines</span><span>13</span></div>
+</section>
+
+<!-- 14 APPLICATIONS -->
+<section class="page">
+  <div class="frame">
+    <div class="eyebrow"><b>12</b> Applications</div>
+    <h2 class="title">In use</h2>
+    <div class="grid" style="grid-template-columns: 1fr 1fr 0.8fr; gap: 7mm; flex: 1;">
+      <div style="display:flex; flex-direction:column; gap: 4mm;">
+        <span class="label muted">Business card, 85 × 55 mm, front and back</span>
+        <div style="width: 85mm; height: 55mm; background: var(--ink); display:grid; place-items:center; box-shadow: 0 1mm 3mm rgba(5,18,48,.25);"><img src="../logo/primary/svg/hengtai-raytech-primary-fullcolour-reversed.svg" style="width: 30mm;" alt=""></div>
+        <div style="width: 85mm; height: 55mm; background: #fff; padding: 6mm; display:flex; flex-direction:column; justify-content:space-between; box-shadow: 0 1mm 3mm rgba(5,18,48,.25);">
+          <img src="../logo/horizontal/svg/hengtai-raytech-horizontal-fullcolour.svg" style="width: 36mm;" alt="">
+          <div>
+            <div style="font-family: var(--head); font-weight:600; font-size: 12pt; letter-spacing:-0.03em;">Full Name</div>
+            <div style="font-size: 7.5pt; margin-bottom: 2mm;">Job title</div>
+            <div style="font-size: 7pt; line-height: 1.5;">partnerships@hengtairaytech.com<br>hengtairaytech.com · Lagos, Nigeria</div>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap: 4mm;">
+        <span class="label muted">Website header and footer</span>
+        <div style="border: .6pt solid var(--ink); background: var(--blue); height: 12mm; display:flex; align-items:center; justify-content:space-between; padding-left: 4mm; color:#fff; font-size: 6.5pt; white-space: nowrap;">
+          <img src="../logo/horizontal/svg/hengtai-raytech-horizontal-white.svg" style="height: 6.5mm;" alt="">
+          <span style="display:flex; gap: 3mm; opacity:.85; margin-left: 6mm;"><span>About</span><span>Technology</span><span>Contact</span></span>
+          <span style="background: var(--ink); color: var(--blush); height:100%; display:grid; place-items:center; padding: 0 3.5mm;">Talk to us</span>
+        </div>
+        <div style="border: .6pt solid var(--ink); background: var(--ink); flex: 1; padding: 6mm; color: var(--accent); display:flex; flex-direction:column; justify-content:space-between;">
+          <img src="../logo/primary/svg/hengtai-raytech-primary-white.svg" style="width: 26mm;" alt="">
+          <div style="font-family: var(--head); font-weight:600; font-size: 20pt; letter-spacing:-0.045em; color: var(--blush); line-height: 1;">Capability,<br>owned.</div>
+          <div style="font-size: 7.5pt;">© Hengtai Raytech · Lagos, Nigeria</div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap: 4mm;">
+        <span class="label muted">App icon and social avatar</span>
+        <div style="display:flex; gap: 5mm; align-items:flex-end;">
+          <img src="../logo/icons/app-icon-blue-512.png" style="width: 26mm; border-radius: 5.5mm;" alt="">
+          <img src="../logo/icons/app-icon-blue-512.png" style="width: 12mm; border-radius: 2.6mm;" alt="">
+        </div>
+        <div style="display:flex; gap: 5mm;">
+          <img src="../logo/icons/social-avatar-white-1000.png" style="width: 26mm; border-radius: 50%; border: .6pt solid rgba(5,18,48,.25);" alt="">
+          <img src="../logo/icons/social-avatar-navy-1000.png" style="width: 26mm; border-radius: 50%;" alt="">
+        </div>
+        <p class="small">Avatars keep the logo inside the central 60%, so circular crops on LinkedIn, X, WhatsApp and Instagram never cut it.</p>
+      </div>
+    </div>
+  </div>
+  <div class="folio"><span>Hengtai Raytech · Brand guidelines</span><span>14</span></div>
+</section>
+
+<!-- 15 KIT CONTENTS -->
+<section class="page page--ink">
+  <div class="frame">
+    <div class="eyebrow" style="color: var(--accent)"><b>13</b> Logo kit contents</div>
+    <div class="grid" style="grid-template-columns: 1fr 1.2fr; gap: 14mm; flex: 1;">
+      <div>
+        <h2 class="title" style="color: var(--blush);">Which file<br>to use</h2>
+        <ul class="clean" style="font-size: 10pt;">
+          <li><b style="color: var(--accent)">SVG</b> · websites, apps and design tools (Figma, Illustrator, Canva). Scales to any size.</li>
+          <li><b style="color: var(--accent)">PDF</b> · print. Send to printers, sign makers and embroiderers. Vector, opens in Illustrator.</li>
+          <li><b style="color: var(--accent)">PNG</b> · Word, PowerPoint, email and social posts. Transparent background, three sizes each.</li>
+          <li><b style="color: var(--accent)">Icons</b> · app icons (32 to 1024 px) and two 1000 px social avatars.</li>
+        </ul>
+      </div>
+      <div style="display:flex; flex-direction:column;">
+        <div class="mono" style="font-size: 8.5pt; line-height: 1.75; color: var(--blush); border: .6pt solid rgba(78,163,240,.35); padding: 6mm;">
+logo/<br>
+├─ primary/ &nbsp;&nbsp;&nbsp;svg · pdf · png (600, 1200, 2400 px wide)<br>
+├─ horizontal/ svg · pdf · png (800, 1600, 3200 px wide)<br>
+├─ symbol/ &nbsp;&nbsp;&nbsp;&nbsp;svg · pdf · png (256, 512, 1024 px wide)<br>
+└─ icons/ &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;app icons and social avatars<br><br>
+Colourways in each lockup folder:<br>
+fullcolour · fullcolour-reversed · navy · blue · black · white<br><br>
+File names: hengtai-raytech-[lockup]-[colourway].[ext]
+        </div>
+        <p class="small" style="margin-top: 6mm; color: var(--blush);">All lettering is converted to outlines, so the files need no fonts installed. The kit is a vector rebuild of the existing logo. If Hengtai Raytech holds the original artwork files, compare them with this kit before large-format or permanent use, such as signage, vehicle livery and engraving.</p>
+        <p class="small" style="margin-top: auto; color: var(--accent);">Questions about the brand: partnerships@hengtairaytech.com</p>
+      </div>
+    </div>
+  </div>
+  <div class="folio" style="color: var(--accent)"><span>Hengtai Raytech · Brand guidelines</span><span>15</span></div>
+</section>
+
+</body>
+</html>
