@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hengtai Raytech logo animation</title>
+<style>
+@font-face { font-family: 'Stack Sans Notch'; font-weight: 400 700; src: url('../../assets/fonts/stack-sans-notch-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Outfit'; font-weight: 400 600; src: url('../../assets/fonts/outfit-latin.woff2') format('woff2'); }
+html, body { margin: 0; background: #EEF4FB; }
+#stage { position: relative; width: 1080px; height: 1080px; background: #EEF4FB; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#stage.vertical { height: 1920px; }
+#logo { width: 520px; height: auto; display: block; }
+#stage.vertical #logo { width: 620px; }
+#tag { margin-top: 78px; font-family: 'Stack Sans Notch', sans-serif; font-weight: 600; font-size: 46px; letter-spacing: -0.045em; color: #051230; }
+#stage.vertical #tag { margin-top: 96px; font-size: 54px; }
+#url { position: absolute; bottom: 56px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 22px; color: #051230; opacity: .7; letter-spacing: .01em; }
+#stage.vertical #url { bottom: 120px; font-size: 26px; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="all" style="display:flex; flex-direction:column; align-items:center;">
+    <!--LOGO-->
+    <div id="tag">Capability, owned.</div>
+  </div>
+  <div id="url">hengtairaytech.com</div>
+</div>
+<script>
+// Timeline in seconds. render(t) draws one frame; nothing runs on its own clock.
+const DURATION = 6.0;
+const SLOPE = 0.72;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const prog = (t, start, dur) => clamp((t - start) / dur);
+const easeOut = p => 1 - Math.pow(1 - p, 4);
+const easeInOut = p => p < .5 ? 8 * p ** 4 : 1 - Math.pow(-2 * p + 2, 4) / 2;
+
+if (location.hash === '#vertical') document.getElementById('stage').classList.add('vertical');
+
+// entry direction and start time for each facet role (left side; right mirrors x)
+const norm = (x, y) => { const l = Math.hypot(x, y); return [x / l, y / l]; };
+const ENTRY = {
+  dark:  { dir: norm(-0.55, -1), start: 0.20 },
+  wing:  { dir: norm(-1, SLOPE), start: 0.36 },
+  bar:   { dir: [-1, 0],         start: 0.52 },
+  light: { dir: norm(-0.3, 1),   start: 0.60 },
+};
+const DIST = 34, FACET_DUR = 0.75;
+const facets = [...document.querySelectorAll('.facet')];
+const $ = id => document.getElementById(id);
+
+function render(t) {
+  // 1. facets assemble in flat Hengtai Blue (both layers move together)
+  for (const el of facets) {
+    const e = ENTRY[el.dataset.role];
+    const p = easeOut(prog(t, e.start, FACET_DUR));
+    const sx = el.dataset.side === 'L' ? 1 : -1;
+    const dx = e.dir[0] * sx * DIST * (1 - p), dy = e.dir[1] * DIST * (1 - p);
+    el.setAttribute('transform', `translate(${dx.toFixed(3)} ${dy.toFixed(3)})`);
+    el.setAttribute('opacity', clamp(prog(t, e.start, FACET_DUR * 0.45)).toFixed(3));
+  }
+  // 2. Ray Sky scan line sweeps down and reveals the two-tone colouring
+  const s = easeInOut(prog(t, 1.40, 0.85));
+  const y = 1 + s * 41;
+  $('sweepRect').setAttribute('height', (y + 20).toFixed(3));
+  $('beamLine').setAttribute('transform', `translate(0 ${y.toFixed(3)})`);
+  const beamOn = t >= 1.40 && t <= 2.25 + 0.15;
+  $('beamLine').setAttribute('opacity', beamOn ? clamp(Math.min(prog(t, 1.40, 0.12), 1 - prog(t, 2.25, 0.15))).toFixed(3) : 0);
+  // 3. names: Chinese wipes left to right, English opens from the centre
+  $('zhRect').setAttribute('width', (easeInOut(prog(t, 2.00, 0.80)) * 145).toFixed(3));
+  const ew = easeOut(prog(t, 2.45, 0.70)) * 140;
+  $('enRect').setAttribute('x', (71.5 - ew / 2).toFixed(3));
+  $('enRect').setAttribute('width', ew.toFixed(3));
+  // 4. base chevron rises to close the logo
+  for (const [id, st] of [['chev', 2.90], ['chevtri', 3.05]]) {
+    const p = easeOut(prog(t, st, 0.6));
+    $(id).setAttribute('transform', `translate(0 ${(14 * (1 - p)).toFixed(3)})`);
+    $(id).setAttribute('opacity', clamp(prog(t, st, 0.25)).toFixed(3));
+  }
+  // 5. tagline and web address
+  const tg = easeOut(prog(t, 3.75, 0.6));
+  $('tag').style.opacity = tg; $('tag').style.transform = `translateY(${(14 * (1 - tg)).toFixed(2)}px)`;
+  // 6. fade out at the end so the loop restarts cleanly
+  const fade = 1 - easeInOut(prog(t, 5.6, 0.4));
+  $('all').style.opacity = fade;
+  $('url').style.opacity = 0.7 * prog(t, 4.0, 0.5) * fade;
+}
+window.render = render;
+window.DURATION = DURATION;
+render(parseFloat(new URLSearchParams(location.search).get('t') || DURATION - 0.5));
+</script>
+</body>
+</html>

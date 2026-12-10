@@ -6,7 +6,11 @@
   - `primary/`: the stacked logo as `svg/`, `pdf/` (vector, for print) and `png/` (transparent, 600, 1200 and 2400 px wide)
   - versions: `fullcolour` (main), `blue` (alternative), `white` (dark backgrounds)
   - `icons/`: app icons (180 to 1024 px) and 1000 px social avatars, all using the full logo
-- `source/`: scripts that build the kit and the guide. `source/misuse/` holds the "do not" examples drawn on the guide's misuse page; they are not logo files.
+- `animation/`: two-tone logo animation for social media, 6 seconds, 30 fps, silent, loops cleanly
+  - `hengtai-raytech-logo-animation-square.mp4` (1080 × 1080): feed posts on Instagram, LinkedIn, Facebook and X
+  - `hengtai-raytech-logo-animation-vertical.mp4` (1080 × 1920): Reels, Stories, TikTok and WhatsApp Status
+  - `hengtai-raytech-logo-animation-square-preview.gif`: small preview for email and chat
+- `source/`: scripts that build the kit, the guide and the animation. `source/misuse/` holds the "do not" examples drawn on the guide's misuse page; they are not logo files.
 
 ## Logo rules
 
@@ -36,5 +40,6 @@ Needs Python 3 with `fonttools shapely cairosvg pillow`, and Node with Playwrigh
 1. Put `NotoSansSC[wght].ttf` and `Oswald[wght].ttf` (Google Fonts, SIL Open Font License) in `source/fonts/`. That folder is git-ignored.
 2. In `source/`, run `python3 export.py ../logo` to write the logo kit.
 3. Run `node render_guide.js ../Hengtai-Raytech-Brand-Guide.pdf` to write the guide.
+4. Run `python3 animation.py`, then `node render_animation.js ../animation` to write the animation (needs ffmpeg).
 
 The website serves this folder at `/brand/`. Add `Disallow: /brand/` to `robots.txt` if it should stay out of search results.
