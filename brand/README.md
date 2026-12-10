@@ -3,10 +3,15 @@
 - `Hengtai-Raytech-Brand-Guide.pdf`: brand guidelines, 15 pages, A4 landscape
 - `Hengtai-Raytech-Logo-Kit.zip`: the `logo/` folder and the guide in one download
 - `logo/`: the logo kit
-  - `primary/`, `horizontal/`, `symbol/`: each as `svg/`, `pdf/` (vector, for print) and `png/` (transparent, three widths)
-  - colourways: `fullcolour`, `fullcolour-reversed` (white lettering, for dark backgrounds), `navy`, `blue`, `black`, `white`
-  - `icons/`: app icons (32 to 1024 px, plus SVG) and 1000 px social avatars
-- `source/`: scripts that build the kit and the guide
+  - `primary/`: the stacked logo as `svg/`, `pdf/` (vector, for print) and `png/` (transparent, 600, 1200 and 2400 px wide)
+  - colours: `navy`, `blue`, `black`, `white`
+  - `icons/`: app icons (180 to 1024 px) and 1000 px social avatars, all using the full logo
+- `source/`: scripts that build the kit and the guide. `source/misuse/` holds the "do not" examples drawn on the guide's misuse page; they are not logo files.
+
+## Logo rules
+
+- Use the logo only in its stacked, square form. There is no side-by-side version, and the icon is never used without the names.
+- The icon and the lettering are always one flat colour: navy, blue, black or white. Never mix colours, and never use gradients.
 
 ## About the artwork
 
@@ -16,9 +21,9 @@ The only logo files were 142 × 114 px PNGs (`assets/img/logo/`), so the kit is 
 
 | Name | HEX | Use |
 |---|---|---|
-| Hengtai Blue | #0368C8 | Lead colour, logo core |
-| Ray Sky | #0496E2 | Logo highlights |
-| Wordmark Navy | #004696 | Logo lettering, one-colour logo |
+| Hengtai Blue | #0368C8 | Lead colour, blue logo |
+| Ray Sky | #0496E2 | Secondary accent (not in the logo) |
+| Wordmark Navy | #004696 | Default logo colour |
 | Deep Navy | #051230 | Text, dark bands |
 | Signal Accent | #4EA3F0 | Text and lines on navy |
 | Pale Blue | #B7CCE4 | Panels |

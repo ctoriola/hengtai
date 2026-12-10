@@ -14,12 +14,12 @@ import logo
 
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "../logo")
 
+# Brand rule: the logo is only used in its stacked (square) form, and the
+# icon and the lettering are always one flat colour.
 LOCKUPS = {
     "primary": (logo.primary, [600, 1200, 2400]),
-    "horizontal": (logo.horizontal, [800, 1600, 3200]),
-    "symbol": (logo.symbol, [256, 512, 1024]),
 }
-COLOURWAYS = ["fullcolour", "fullcolour-reversed", "navy", "blue", "black", "white"]
+COLOURWAYS = ["navy", "blue", "black", "white"]
 
 
 def write(path, data, mode="w"):
@@ -31,8 +31,6 @@ def write(path, data, mode="w"):
 def main():
     for lockup, (fn, widths) in LOCKUPS.items():
         for cw in COLOURWAYS:
-            if lockup == "symbol" and cw == "fullcolour-reversed":
-                continue  # the symbol has no lettering, so it is the same as full colour
             svg = fn(cw)
             base = f"hengtai-raytech-{lockup}-{cw}"
             write(f"{OUT}/{lockup}/svg/{base}.svg", svg)
@@ -41,6 +39,7 @@ def main():
                 write(f"{OUT}/{lockup}/png/{base}-{w}w.png",
                       cairosvg.svg2png(bytestring=svg.encode(), output_width=w), "wb")
     icons()
+    misuse_examples()
 
 
 def on_square(svg, size, bg, inset):
@@ -57,27 +56,26 @@ def on_square(svg, size, bg, inset):
 
 def icons():
     d = f"{OUT}/icons"
+    os.makedirs(d, exist_ok=True)
     blue = (3, 104, 200, 255)
     navy = (5, 18, 48, 255)
     white = (255, 255, 255, 255)
-    white_sym = logo.symbol("white")
-    os.makedirs(d, exist_ok=True)
-    for s in (32, 180, 192, 512, 1024):
-        on_square(white_sym, s, blue, 0.16 if s > 32 else 0.08).save(f"{d}/app-icon-blue-{s}.png")
-    # social avatars (circle-safe: mark kept inside the central 70%)
-    on_square(logo.primary("fullcolour"), 1000, white, 0.2).save(f"{d}/social-avatar-white-1000.png")
-    on_square(logo.primary("fullcolour-reversed"), 1000, navy, 0.2).save(f"{d}/social-avatar-navy-1000.png")
-    # SVG app icon
-    sym = logo.symbol("white")
-    vb = [float(v) for v in sym.split('viewBox="')[1].split('"')[0].split()]
-    body = sym.split("</title>")[1].replace("</svg>\n", "")
-    side = max(vb[2], vb[3]) / 0.68
-    x0 = vb[0] + vb[2] / 2 - side / 2
-    y0 = vb[1] + vb[3] / 2 - side / 2
-    write(f"{d}/app-icon-blue.svg",
-          f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{x0:.2f} {y0:.2f} {side:.2f} {side:.2f}">'
-          f'<title>Hengtai Raytech</title><rect x="{x0:.2f}" y="{y0:.2f}" width="{side:.2f}" height="{side:.2f}" fill="#0368C8"/>'
-          f'{body}</svg>\n')
+    white_logo = logo.primary("white")
+    # app icons: white logo on Hengtai Blue (the full logo is unreadable below 180 px)
+    for s in (180, 192, 512, 1024):
+        on_square(white_logo, s, blue, 0.14).save(f"{d}/app-icon-blue-{s}.png")
+    # social avatars (circle-safe: logo kept inside the central 60%)
+    on_square(logo.primary("navy"), 1000, white, 0.21).save(f"{d}/social-avatar-white-1000.png")
+    on_square(white_logo, 1000, navy, 0.21).save(f"{d}/social-avatar-navy-1000.png")
+    on_square(white_logo, 1000, blue, 0.21).save(f"{d}/social-avatar-blue-1000.png")
+
+
+def misuse_examples():
+    """Illustrations for the guide's misuse page only. Not part of the kit."""
+    d = os.path.join(os.path.dirname(__file__), "misuse")
+    write(f"{d}/side-by-side.svg", logo.horizontal("navy"))
+    write(f"{d}/icon-alone.svg", logo.symbol("navy"))
+    write(f"{d}/two-colour.svg", logo.primary("fullcolour"))
 
 
 if __name__ == "__main__":
