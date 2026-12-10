@@ -16,10 +16,23 @@ html, body { margin: 0; background: var(--bg); }
 #stage.vertical #tag { margin-top: 96px; font-size: 54px; }
 #url { position: absolute; bottom: 56px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 22px; color: var(--url); opacity: .7; letter-spacing: .01em; }
 #stage.vertical #url { bottom: 120px; font-size: 26px; }
+/* optional photo background (satellite theme): image, then a navy wash
+   that is darkest behind the logo so the white logo stays readable */
+#bg, #shade { display: none; position: absolute; inset: 0; }
+#bg { background-size: cover; background-position: 50% 55%; transform-origin: 50% 50%; }
+#shade { background:
+  radial-gradient(ellipse 46% 40% at 50% 47%, rgba(5,18,48,.82) 0%, rgba(5,18,48,.62) 55%, rgba(5,18,48,.30) 100%),
+  linear-gradient(180deg, rgba(5,18,48,.35), rgba(5,18,48,.15) 40%, rgba(5,18,48,.55)); }
+#stage.vertical #shade { background:
+  radial-gradient(ellipse 60% 30% at 50% 46%, rgba(5,18,48,.82) 0%, rgba(5,18,48,.62) 55%, rgba(5,18,48,.30) 100%),
+  linear-gradient(180deg, rgba(5,18,48,.45), rgba(5,18,48,.15) 40%, rgba(5,18,48,.6)); }
+#all, #url { position: relative; z-index: 1; }
+#url { position: absolute; }
 </style>
 </head>
 <body>
 <div id="stage">
+  <div id="bg"></div><div id="shade"></div>
   <div id="all" style="display:flex; flex-direction:column; align-items:center;">
     <!--LOGO-->
     <div id="tag">Capability, owned.</div>
@@ -84,6 +97,10 @@ function render(t) {
   const fade = 1 - easeInOut(prog(t, 5.6, 0.4));
   $('all').style.opacity = fade;
   $('url').style.opacity = 0.7 * prog(t, 4.0, 0.5) * fade;
+  // photo background: fades in from navy, drifts in slowly, fades back to navy so the loop is seamless
+  const bgOn = easeInOut(prog(t, 0, 0.6)) * (1 - easeInOut(prog(t, 5.5, 0.5)));
+  $('bg').style.opacity = bgOn; $('shade').style.opacity = bgOn;
+  $('bg').style.transform = `scale(${(1.12 - 0.08 * easeOut(t / DURATION)).toFixed(4)})`;
 }
 window.render = render;
 window.DURATION = DURATION;

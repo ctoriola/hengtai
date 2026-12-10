@@ -35,6 +35,9 @@ THEMES = {
     # navy: the second tone is white, so it ends on the white logo
     "navy": dict(colourway="white", beam="#4EA3F0", bg="#051230", tag="#EEF4FB", url="#4EA3F0",
                  out="animation-navy.html"),
+    # satellite: the website's blue duotone satellite image under a navy wash
+    "satellite": dict(colourway="white", beam="#4EA3F0", bg="#051230", tag="#EEF4FB", url="#4EA3F0",
+                      image="../../assets/img/about-satellite.jpg", out="animation-satellite.html"),
 }
 
 
@@ -88,7 +91,11 @@ def build(theme_name):
 
     html = open(os.path.join(HERE, "animation.template.html")).read()
     html = html.replace("<!--LOGO-->", svg)
-    html = html.replace("/*THEME*/", f":root {{ --bg: {theme['bg']}; --tag: {theme['tag']}; --url: {theme['url']}; }}")
+    css = f":root {{ --bg: {theme['bg']}; --tag: {theme['tag']}; --url: {theme['url']}; }}"
+    html = html.replace("/*THEME*/", css)
+    if theme.get("image"):
+        # after the template's rules, so it overrides their display: none
+        html = html.replace("</style>", f"#bg {{ display: block; background-image: url('{theme['image']}'); }}\n#shade {{ display: block; }}\n</style>")
     with open(os.path.join(HERE, theme["out"]), "w") as f:
         f.write(html)
     print("wrote", theme["out"])

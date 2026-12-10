@@ -11,6 +11,7 @@
   - `hengtai-raytech-logo-animation-vertical.mp4` (1080 × 1920): Reels, Stories, TikTok and WhatsApp Status
   - `hengtai-raytech-logo-animation-square-preview.gif`: small preview for email and chat
   - `-navy` versions of all three: on Deep Navy, ending on the white logo (Hengtai Blue facets, then a scan line turns them white)
+  - `-satellite` versions of all three: the navy animation over the website's blue duotone satellite image (`assets/img/about-satellite.jpg`), darkened with a navy wash behind the logo, with a slow push-in
 - `source/`: scripts that build the kit, the guide and the animation. `source/misuse/` holds the "do not" examples drawn on the guide's misuse page; they are not logo files.
 
 ## Logo rules
@@ -41,6 +42,6 @@ Needs Python 3 with `fonttools shapely cairosvg pillow`, and Node with Playwrigh
 1. Put `NotoSansSC[wght].ttf` and `Oswald[wght].ttf` (Google Fonts, SIL Open Font License) in `source/fonts/`. That folder is git-ignored.
 2. In `source/`, run `python3 export.py ../logo` to write the logo kit.
 3. Run `node render_guide.js ../Hengtai-Raytech-Brand-Guide.pdf` to write the guide.
-4. Run `python3 animation.py`, then `node render_animation.js ../animation 30 light` and `node render_animation.js ../animation 30 navy` to write the animations (needs ffmpeg).
+4. Run `python3 animation.py`, then `node render_animation.js ../animation 30 light` `node render_animation.js ../animation 30 navy` and `node render_animation.js ../animation 30 satellite` to write the animations (needs ffmpeg).
 
 The website serves this folder at `/brand/`. Add `Disallow: /brand/` to `robots.txt` if it should stay out of search results.

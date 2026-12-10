@@ -1,5 +1,5 @@
 // Capture animation.html frame by frame and encode MP4s with ffmpeg.
-//   node render_animation.js ../animation [fps] [light|navy]
+//   node render_animation.js ../animation [fps] [light|navy|satellite]
 // Writes square (1080x1080) and vertical (1080x1920) MP4s and a square GIF preview.
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
@@ -11,8 +11,8 @@ const path = require('path');
   const out = path.resolve(process.argv[2] || '../animation');
   const fps = parseInt(process.argv[3] || '30', 10);
   const theme = process.argv[4] || 'light';
-  const html = theme === 'navy' ? 'animation-navy.html' : 'animation.html';
-  const suffix = theme === 'navy' ? '-navy' : '';
+  const html = theme === 'light' ? 'animation.html' : `animation-${theme}.html`;
+  const suffix = theme === 'light' ? '' : `-${theme}`;
   fs.mkdirSync(out, { recursive: true });
   const browser = await chromium.launch();
   for (const [fmt, w, h] of [['square', 1080, 1080], ['vertical', 1080, 1920]]) {
