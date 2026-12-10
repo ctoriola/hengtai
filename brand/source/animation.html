@@ -4,16 +4,17 @@
 <meta charset="utf-8">
 <title>Hengtai Raytech logo animation</title>
 <style>
+:root { --bg: #EEF4FB; --tag: #051230; --url: #051230; }
 @font-face { font-family: 'Stack Sans Notch'; font-weight: 400 700; src: url('../../assets/fonts/stack-sans-notch-latin.woff2') format('woff2'); }
 @font-face { font-family: 'Outfit'; font-weight: 400 600; src: url('../../assets/fonts/outfit-latin.woff2') format('woff2'); }
-html, body { margin: 0; background: #EEF4FB; }
-#stage { position: relative; width: 1080px; height: 1080px; background: #EEF4FB; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+html, body { margin: 0; background: var(--bg); }
+#stage { position: relative; width: 1080px; height: 1080px; background: var(--bg); overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 #stage.vertical { height: 1920px; }
 #logo { width: 520px; height: auto; display: block; }
 #stage.vertical #logo { width: 620px; }
-#tag { margin-top: 78px; font-family: 'Stack Sans Notch', sans-serif; font-weight: 600; font-size: 46px; letter-spacing: -0.045em; color: #051230; }
+#tag { margin-top: 78px; font-family: 'Stack Sans Notch', sans-serif; font-weight: 600; font-size: 46px; letter-spacing: -0.045em; color: var(--tag); }
 #stage.vertical #tag { margin-top: 96px; font-size: 54px; }
-#url { position: absolute; bottom: 56px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 22px; color: #051230; opacity: .7; letter-spacing: .01em; }
+#url { position: absolute; bottom: 56px; font-family: 'Outfit', sans-serif; font-weight: 500; font-size: 22px; color: var(--url); opacity: .7; letter-spacing: .01em; }
 #stage.vertical #url { bottom: 120px; font-size: 26px; }
 </style>
 </head>

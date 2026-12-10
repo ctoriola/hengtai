@@ -28,10 +28,21 @@ def pieces(parts):
     return out
 
 
-def build():
+THEMES = {
+    # light: ends on the full-colour logo
+    "light": dict(colourway="fullcolour", beam=PAL["sky"], bg="#EEF4FB", tag="#051230", url="#051230",
+                  out="animation.html"),
+    # navy: the second tone is white, so it ends on the white logo
+    "navy": dict(colourway="white", beam="#4EA3F0", bg="#051230", tag="#EEF4FB", url="#4EA3F0",
+                 out="animation-navy.html"),
+}
+
+
+def build(theme_name):
+    theme = THEMES[theme_name]
     top = pieces(geom.top_mark())
     bot = geom.bottom_mark()
-    final = logo.COLOURWAYS["fullcolour"]
+    final = logo.COLOURWAYS[theme["colourway"]]
 
     def fill_for(name):
         f = final[name]
@@ -58,9 +69,9 @@ def build():
   <clipPath id="enClip"><rect id="enRect" x="71.5" y="76" width="0" height="18"/></clipPath>
   <filter id="glow" x="-10%" y="-300%" width="120%" height="700%"><feGaussianBlur stdDeviation="1.2"/></filter>
   <linearGradient id="beam" x1="0" y1="0" x2="1" y2="0">
-    <stop offset="0" stop-color="{PAL["sky"]}" stop-opacity="0"/>
-    <stop offset=".5" stop-color="{PAL["sky"]}" stop-opacity="1"/>
-    <stop offset="1" stop-color="{PAL["sky"]}" stop-opacity="0"/>
+    <stop offset="0" stop-color="{theme["beam"]}" stop-opacity="0"/>
+    <stop offset=".5" stop-color="{theme["beam"]}" stop-opacity="1"/>
+    <stop offset="1" stop-color="{theme["beam"]}" stop-opacity="0"/>
   </linearGradient>
 </defs>
 <g id="flat">{"".join(flat)}</g>
@@ -71,16 +82,18 @@ def build():
 </g>
 <g id="zh" fill="{final["text"]}" clip-path="url(#zhClip)">{zh}</g>
 <g id="en" fill="{final["text"]}" clip-path="url(#enClip)">{en}</g>
-<path id="chev" fill="url(#chevGrad)" d="{logo.poly_d(bot["chev"])}"/>
+<path id="chev" fill="{fill_for("chev")}" d="{logo.poly_d(bot["chev"])}"/>
 <path id="chevtri" fill="{final["chevtri"]}" d="{logo.poly_d(bot["chevtri"])}"/>
 </svg>'''
 
     html = open(os.path.join(HERE, "animation.template.html")).read()
     html = html.replace("<!--LOGO-->", svg)
-    with open(os.path.join(HERE, "animation.html"), "w") as f:
+    html = html.replace("/*THEME*/", f":root {{ --bg: {theme['bg']}; --tag: {theme['tag']}; --url: {theme['url']}; }}")
+    with open(os.path.join(HERE, theme["out"]), "w") as f:
         f.write(html)
-    print("wrote animation.html")
+    print("wrote", theme["out"])
 
 
 if __name__ == "__main__":
-    build()
+    for name in THEMES:
+        build(name)
