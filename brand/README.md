@@ -4,14 +4,14 @@
 - `Hengtai-Raytech-Logo-Kit.zip`: the `logo/` folder and the guide in one download
 - `logo/`: the logo kit
   - `primary/`: the stacked logo as `svg/`, `pdf/` (vector, for print) and `png/` (transparent, 600, 1200 and 2400 px wide)
-  - colours: `navy`, `blue`, `black`, `white`
+  - versions: `fullcolour` (main), `blue` (alternative), `white` (dark backgrounds)
   - `icons/`: app icons (180 to 1024 px) and 1000 px social avatars, all using the full logo
 - `source/`: scripts that build the kit and the guide. `source/misuse/` holds the "do not" examples drawn on the guide's misuse page; they are not logo files.
 
 ## Logo rules
 
 - Use the logo only in its stacked, square form. There is no side-by-side version, and the icon is never used without the names.
-- The icon and the lettering are always one flat colour: navy, blue, black or white. Never mix colours, and never use gradients.
+- Three colour versions only: full colour is the main logo, plain blue the alternative, white for dark backgrounds. Never recolour the icon or the lettering on its own.
 
 ## About the artwork
 
@@ -21,9 +21,9 @@ The only logo files were 142 × 114 px PNGs (`assets/img/logo/`), so the kit is 
 
 | Name | HEX | Use |
 |---|---|---|
-| Hengtai Blue | #0368C8 | Lead colour, blue logo |
-| Ray Sky | #0496E2 | Secondary accent (not in the logo) |
-| Wordmark Navy | #004696 | Default logo colour |
+| Hengtai Blue | #0368C8 | Lead colour, logo icon, blue logo |
+| Ray Sky | #0496E2 | Light blue in the logo icon |
+| Wordmark Navy | #004696 | Logo lettering (full colour) |
 | Deep Navy | #051230 | Text, dark bands |
 | Signal Accent | #4EA3F0 | Text and lines on navy |
 | Pale Blue | #B7CCE4 | Panels |

@@ -14,12 +14,12 @@ import logo
 
 OUT = os.path.abspath(sys.argv[1] if len(sys.argv) > 1 else "../logo")
 
-# Brand rule: the logo is only used in its stacked (square) form, and the
-# icon and the lettering are always one flat colour.
+# Brand rule: the logo is only used in its stacked (square) form, in three
+# versions: full colour (main), blue and white.
 LOCKUPS = {
     "primary": (logo.primary, [600, 1200, 2400]),
 }
-COLOURWAYS = ["navy", "blue", "black", "white"]
+COLOURWAYS = ["fullcolour", "blue", "white"]
 
 
 def write(path, data, mode="w"):
@@ -65,7 +65,7 @@ def icons():
     for s in (180, 192, 512, 1024):
         on_square(white_logo, s, blue, 0.14).save(f"{d}/app-icon-blue-{s}.png")
     # social avatars (circle-safe: logo kept inside the central 60%)
-    on_square(logo.primary("navy"), 1000, white, 0.21).save(f"{d}/social-avatar-white-1000.png")
+    on_square(logo.primary("fullcolour"), 1000, white, 0.21).save(f"{d}/social-avatar-white-1000.png")
     on_square(white_logo, 1000, navy, 0.21).save(f"{d}/social-avatar-navy-1000.png")
     on_square(white_logo, 1000, blue, 0.21).save(f"{d}/social-avatar-blue-1000.png")
 
@@ -75,7 +75,9 @@ def misuse_examples():
     d = os.path.join(os.path.dirname(__file__), "misuse")
     write(f"{d}/side-by-side.svg", logo.horizontal("navy"))
     write(f"{d}/icon-alone.svg", logo.symbol("navy"))
-    write(f"{d}/two-colour.svg", logo.primary("fullcolour"))
+    # full-colour icon with the names wrongly recoloured in Ray Sky
+    write(f"{d}/text-recoloured.svg",
+          logo.primary("fullcolour").replace(f'fill="{logo.PALETTE["navy"]}"', f'fill="{logo.PALETTE["sky"]}"'))
 
 
 if __name__ == "__main__":
