@@ -45,9 +45,10 @@
       "description": "Nigerian defence industry partner that designs, builds and deploys SAR sensing, orbital payloads and autonomous ground robotics.",
       "slogan": "Capability, Owned.",
       "email": "partnerships@hengtairaytech.com",
+      "telephone": "+234-806-409-7009",
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Lagos",
+        "addressLocality": "Abuja",
         "addressCountry": "NG"
       },
       "areaServed": {
@@ -66,6 +67,7 @@
         "@type": "ContactPoint",
         "contactType": "sales",
         "email": "partnerships@hengtairaytech.com",
+        "telephone": ["+234-806-409-7009", "+234-816-629-5770"],
         "areaServed": "NG",
         "availableLanguage": "English"
       }
@@ -159,6 +161,7 @@
       <a href="about.html">About</a>
       <a class="is-active" href="service.html">Technology</a>
       <a href="contact.html">Contact</a>
+      <a class="nav__dl" href="assets/docs/hengtai-raytech-capability-brochure-2026.pdf" download>Brochure</a>
     </nav>
     <a class="header-cta" href="contact.html">Partner with us</a>
     <button class="menu-toggle" type="button" aria-expanded="false">Menu</button>
@@ -185,8 +188,21 @@
     </div>
   </section>
 
+  <!-- In-page navigation -->
+  <nav class="subnav" aria-label="Technology sections">
+    <div class="frame">
+      <span class="subnav__label">On this page</span>
+      <a href="#minisar"><b>01</b>MiniSAR</a>
+      <a href="#smartsat"><b>02</b>SmartSat-X</a>
+      <a href="#ground"><b>03</b>X30 &amp; M20</a>
+      <a href="#integration"><b>04</b>Integration</a>
+      <a href="#applications"><b>05</b>Applications</a>
+      <a class="subnav__dl nav__dl" href="assets/docs/hengtai-raytech-capability-brochure-2026.pdf" download>Brochure</a>
+    </div>
+  </nav>
+
   <!-- MiniSAR -->
-  <section class="band band--blush" data-header="blush" id="minisar">
+  <section class="band band--blush" data-header="blush" id="minisar" data-spy>
     <div class="frame">
       <div class="system">
         <div class="system__copy">
@@ -214,7 +230,7 @@
   </section>
 
   <!-- SmartSat-X -->
-  <section class="band band--ink" data-header="ink" id="smartsat">
+  <section class="band band--ink" data-header="ink" id="smartsat" data-spy>
     <div class="frame">
       <div class="system">
         <div class="system__copy">
@@ -240,7 +256,7 @@
   </section>
 
   <!-- Ground robotics -->
-  <section class="band band--soft" data-header="signal" id="ground">
+  <section class="band band--soft" data-header="signal" id="ground" data-spy>
     <div class="frame pad">
       <div class="head-block">
         <p class="eyebrow fade">03 / Autonomous ground force</p>
@@ -267,26 +283,102 @@
         <div><dt>Optical zoom</dt><dd>10x</dd></div>
         <div><dt>Laser ranging</dt><dd>1,000 m</dd></div>
         <div><dt>Navigation</dt><dd>GPS-denied</dd></div>
+        <div><dt>Operating range</dt><dd>-20 to +55°C</dd></div>
+        <div><dt>Dust and water</dt><dd>IP67</dd></div>
       </dl>
       <div class="after-cards"></div>
     </div>
   </section>
 
-  <!-- Applications -->
-  <section class="band band--blush" data-header="blush">
+  <!-- Integration -->
+  <section class="band band--ink" data-header="ink" id="integration" data-spy>
     <div class="frame">
-      <div class="head-block pad">
-        <p class="eyebrow fade">Where capability works</p>
-        <h2 class="title reveal">Built for national priorities.</h2>
+      <div class="intro pad">
+        <div>
+          <p class="eyebrow fade">04 / Integration</p>
+          <h2 class="title reveal">Fits the platforms you already fly.</h2>
+        </div>
+        <p class="lede fade">Payloads mount on standard interfaces and feed the ground control stations and command centres already in service.</p>
       </div>
-      <div class="rows">
+      <div class="platforms">
+        <div class="platform fade">
+          <figure class="duo"><img src="assets/img/missions/minisar-uas.jpg" alt="Unmanned aircraft on a runway" loading="lazy" width="1600" height="600"></figure>
+          <div class="platform__label"><h3><i>01</i>Airborne</h3><p>DJI · ALLTECH · Custom UAS</p></div>
+        </div>
+        <div class="platform fade">
+          <figure class="duo"><img src="assets/img/missions/orbit-cubesats.jpg" alt="Small satellites in orbit above Earth" loading="lazy" width="1600" height="600"></figure>
+          <div class="platform__label"><h3><i>02</i>Orbital</h3><p>Small satellite · MicroSat</p></div>
+        </div>
+        <div class="platform fade">
+          <figure class="duo duo--plain"><img src="assets/img/robotics/quadruped-fleet.jpg" alt="X30 and M20 robots on rough ground" loading="lazy" width="1600" height="600"></figure>
+          <div class="platform__label"><h3><i>03</i>Ground</h3><p>X30 · M20</p></div>
+        </div>
+        <div class="platform fade">
+          <figure class="duo"><img src="assets/img/operations.jpg" alt="Operators in a command centre" loading="lazy" width="870" height="550"></figure>
+          <div class="platform__label"><h3><i>04</i>Data</h3><p>Ground control · Command centres · AES256</p></div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat fade"><span class="stat__num" data-count="0.1" data-suffix=" m">0.1 m</span><h3>Imaging resolution</h3><p>Fine enough to separate vehicles, vessels and structures at tactical scale.</p></div>
+        <div class="stat fade"><span class="stat__num" data-count="30" data-suffix=" km+">30 km+</span><h3>Transmission range</h3><p>Encrypted real-time links from platform to ground control.</p></div>
+        <div class="stat fade"><span class="stat__num" data-count="-20" data-suffix="°C">-20°C</span><h3>Operating minimum</h3><p>Ground platforms rated from -20°C to +55°C.</p></div>
+        <div class="stat fade"><span class="stat__num">IP67</span><h3>Environmental rating</h3><p>Sealed against dust and water for field deployment.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Applications -->
+  <section class="band band--blush" data-header="blush" id="applications" data-spy>
+    <div class="frame">
+      <div class="apps">
+        <div class="apps__media">
+          <figure class="apps__sticky" style="margin:0">
+            <img src="assets/img/missions/niger-delta.jpg" alt="Radar view of the Niger Delta, Nigeria" loading="lazy" width="900" height="1134">
+            <figcaption class="apps__caption"><h3>Intelligence that survives the weather.</h3><p>From a tactical drone over the Niger Delta to a small satellite in orbit, one sovereign capability stack.</p></figcaption>
+          </figure>
+        </div>
+        <div>
+          <div class="head-block pad">
+            <p class="eyebrow fade">05 / Where capability works</p>
+            <h2 class="title reveal">Built for national priorities.</h2>
+            <p class="lede fade">Collection, transmission and response, connected for the missions that matter most to Nigeria.</p>
+          </div>
+          <div class="rows">
         <div class="row"><b>01</b><h3>Defence &amp; intelligence</h3><p>Persistent ISR, precision support and strategic asset monitoring.</p></div>
         <div class="row"><b>02</b><h3>Border &amp; maritime</h3><p>GMTI-enabled vessel and vehicle tracking at sovereign scale.</p></div>
         <div class="row"><b>03</b><h3>Disaster response</h3><p>Flood mapping, dam assessment and search-and-rescue support.</p></div>
         <div class="row"><b>04</b><h3>Infrastructure</h3><p>Long-term monitoring of pipelines, power networks and cities.</p></div>
         <div class="row"><b>05</b><h3>Environment</h3><p>Deforestation, coastal erosion and agricultural health monitoring.</p></div>
       </div>
-      <div style="height:120px"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capability brochure -->
+  <section class="band band--ink" data-header="ink">
+    <div class="frame">
+      <div class="dossier">
+        <a class="dossier__art" href="assets/docs/hengtai-raytech-capability-brochure-2026.pdf" download aria-label="Download the capability brochure (PDF, 4.4 MB)">
+          <img class="dossier__page" src="assets/img/brochure/p10.jpg" alt="" loading="lazy" width="900" height="636">
+          <img class="dossier__page" src="assets/img/brochure/p8.jpg" alt="" loading="lazy" width="900" height="636">
+          <img class="dossier__page" src="assets/img/brochure/p5.jpg" alt="" loading="lazy" width="900" height="636">
+          <img class="dossier__page" src="assets/img/brochure/p1.jpg" alt="" loading="lazy" width="900" height="636">
+        </a>
+        <div class="dossier__copy">
+          <p class="eyebrow fade">Corporate capability brochure · 2026</p>
+          <h2 class="title reveal">The full brief, in one document.</h2>
+          <p class="lede fade">Company, technology, operations and ways of working together, with full specifications for MiniSAR, SmartSat-X, X30 and M20. Ready to share with command and procurement teams.</p>
+          <ol class="dossier__toc fade">
+            <li><b>01</b><span>Company</span><em>p. 02</em></li>
+            <li><b>02</b><span>Technology</span><em>p. 05</em></li>
+            <li><b>03</b><span>Operations</span><em>p. 10</em></li>
+            <li><b>04</b><span>Working together</span><em>p. 12</em></li>
+          </ol>
+          <div class="btns fade"><a class="btn btn--signal" href="assets/docs/hengtai-raytech-capability-brochure-2026.pdf" download>Download PDF</a><a class="btn btn--ghost-signal" href="assets/docs/hengtai-raytech-capability-brochure-2026.pdf" target="_blank" rel="noopener">View in browser</a></div>
+          <div class="dossier__meta fade"><span class="chip">14 pages</span><span class="chip">PDF · 4.4 MB</span><span class="chip">A4 landscape</span></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -312,9 +404,9 @@
         <a class="brand brand--footer" href="./" aria-label="Hengtai Raytech home"><img class="brand__logo" src="assets/img/logo/hrtlogo-white.png" alt="Hengtai Raytech" width="142" height="114"></a>
         <p class="footer__tag">Sovereign sensing, orbital and ground systems. Built for the terrain. Built to stay.</p>
       </div>
-      <div><p class="footer__label">Explore</p><a href="about.html">About Hengtai</a><a href="service.html">Technology</a><a href="contact.html">Contact</a></div>
+      <div><p class="footer__label">Explore</p><a href="about.html">About Hengtai</a><a href="service.html">Technology</a><a href="contact.html">Contact</a><a href="assets/docs/hengtai-raytech-capability-brochure-2026.pdf" download>Capability brochure (PDF)</a></div>
       <div><p class="footer__label">Systems</p><a href="service.html#minisar">MiniSAR</a><a href="service.html#smartsat">SmartSat-X</a><a href="service.html#ground">X30 / M20</a></div>
-      <div><p class="footer__label">Connect</p><a href="mailto:partnerships@hengtairaytech.com">partnerships@hengtairaytech.com</a><a href="tel:+2340000000000">+234 000 000 0000</a><a href="contact.html">Lagos, Nigeria</a></div>
+      <div><p class="footer__label">Connect</p><a href="mailto:partnerships@hengtairaytech.com">partnerships@hengtairaytech.com</a><a href="tel:+2348064097009">+234 806 409 7009</a><a href="tel:+2348166295770">+234 816 629 5770</a><a href="contact.html">Abuja, Nigeria</a></div>
     </div>
     <div class="footer__word" aria-hidden="true">Hengtai Raytech</div>
     <div class="footer__base"><span>© <span data-year>2026</span> Hengtai Raytech. All rights reserved.</span><span>Capability, Owned.</span></div>

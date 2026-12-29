@@ -82,6 +82,8 @@ document.querySelector('#enquiry')?.addEventListener('submit', (event) => {
     'I would like to discuss the following capability:',
     `${data.get('interest')}`,
     '',
+    `Way to engage: ${data.get('engagement') || 'Not specified'}`,
+    '',
     'CONTACT DETAILS',
     `Name: ${data.get('name')}`,
     `Organisation: ${data.get('organisation')}`,
@@ -143,4 +145,72 @@ if (heroVideo) {
   new IntersectionObserver(([entry]) => {
     if (entry.isIntersecting && !userPaused) play(); else heroVideo.pause();
   }, { threshold: 0.2 }).observe(heroVideo);
+}
+
+// Reading progress, a hairline along the bottom of the header
+if (header) {
+  const bar = document.createElement('div');
+  bar.className = 'progress';
+  bar.setAttribute('aria-hidden', 'true');
+  header.append(bar);
+  let ticking = false;
+  const update = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.setProperty('--p', max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0);
+    ticking = false;
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+}
+
+// Figures count up once when they come into view: <span data-count="30" data-suffix="km+">30km+</span>
+const counters = document.querySelectorAll('[data-count]');
+if (counters.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const run = (el) => {
+    const target = parseFloat(el.dataset.count);
+    const places = (el.dataset.count.split('.')[1] || '').length;
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    const start = performance.now();
+    const dur = 1400;
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / dur);
+      const eased = 1 - Math.pow(1 - t, 4);
+      const value = (target * eased).toFixed(places);
+      el.textContent = `${prefix}${Number(value).toLocaleString('en-GB', { minimumFractionDigits: places })}${suffix}`;
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const co = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) { run(entry.target); co.unobserve(entry.target); }
+    });
+  }, { threshold: 0.6 });
+  counters.forEach((el) => co.observe(el));
+}
+
+// Technology sub-navigation follows the section in view
+const spyLinks = [...document.querySelectorAll('.subnav a[href^="#"]')];
+if (spyLinks.length) {
+  const byId = new Map(spyLinks.map((a) => [a.getAttribute('href').slice(1), a]));
+  const sections = [...byId.keys()].map((id) => document.getElementById(id)).filter(Boolean);
+  let last;
+  const mark = () => {
+    const probe = 140;
+    let current = null;
+    sections.forEach((s) => { if (s.getBoundingClientRect().top <= probe) current = s.id; });
+    spyLinks.forEach((a) => a.classList.toggle('is-current', a.getAttribute('href') === `#${current}`));
+    const active = current && byId.get(current);
+    if (current === last) return;
+    last = current;
+    if (active) {
+      const bar = active.parentElement;
+      const left = active.offsetLeft - bar.clientWidth / 2 + active.clientWidth / 2;
+      if (bar.scrollWidth > bar.clientWidth) bar.scrollTo({ left, behavior: 'smooth' });
+    }
+  };
+  addEventListener('scroll', mark, { passive: true });
+  mark();
 }
