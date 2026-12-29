@@ -1,0 +1,15 @@
+<footer class="footer" data-header="ink" style="position:relative;z-index:4">
+  <div class="frame">
+    <div class="footer__grid">
+      <div>
+        <a class="brand brand--footer" href="/" aria-label="{{site.name}} home"><img class="brand__logo" src="/assets/img/logo/hrtlogo-white.png" alt="{{site.name}}" width="142" height="114"></a>
+        <p class="footer__tag">{{site.footer.tagline}}</p>
+      </div>
+      <div><p class="footer__label">Explore</p>{{#each nav}}{{#unless (eq key "home")}}<a href="{{href}}">{{#if (eq key "about")}}About Hengtai{{else}}{{label}}{{/if}}</a>{{/unless}}{{/each}}{{#if site.brochure.file}}<a href="{{site.brochure.file}}" download>Capability brochure (PDF)</a>{{/if}}</div>
+      <div><p class="footer__label">Systems</p>{{#each site.footer.systems}}<a href="{{href}}">{{label}}</a>{{/each}}</div>
+      <div><p class="footer__label">Connect</p><a href="mailto:{{site.contact.email}}">{{site.contact.email}}</a>{{#each site.contact.phones}}<a href="{{tel this}}">{{this}}</a>{{/each}}<a href="/contact.html">{{site.contact.location}}</a></div>
+    </div>
+    <div class="footer__word" aria-hidden="true">{{site.name}}</div>
+    <div class="footer__base"><span>© <span data-year>2026</span> {{site.name}}. All rights reserved.</span><span>{{site.slogan}}</span></div>
+  </div>
+</footer>

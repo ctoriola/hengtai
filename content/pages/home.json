@@ -1,0 +1,165 @@
+{
+  "seo": {
+    "title": "Hengtai Raytech | SAR Surveillance & Defence Tech in Nigeria",
+    "description": "Hengtai Raytech designs, builds and deploys MiniSAR drone radar, SmartSat-X satellite payloads and X30/M20 ground robots in Nigeria for defence and security."
+  },
+  "hero": {
+    "note": "BUILT FOR THE TERRAIN.\nBUILT TO STAY.",
+    "eyebrow": "Integrated space & tactical surveillance",
+    "title": "Capability,\nowned.",
+    "text": "Hengtai Raytech designs, builds and deploys the sensing, orbital and ground systems that give Nigeria's defence and security institutions control over what they see, what they know, and what they can act on.",
+    "primary": { "label": "Explore our technology", "href": "/service.html" },
+    "secondary": { "label": "Partner with us", "href": "/contact.html" }
+  },
+  "marquee": {
+    "label": "Systems built and integrated in Nigeria",
+    "items": ["MiniSAR", "SmartSat-X", "X30 Quadruped", "M20 Wheel-leg", "GMTI", "AES256 Data Link", "X-band Phased Array"]
+  },
+  "intro": {
+    "eyebrow": "Who we are",
+    "title": "A Nigerian defence industry partner.",
+    "text": "We design, build and deploy integrated space and tactical surveillance systems, and we build the technical depth, manufacturing capability and operational confidence that sovereignty requires.",
+    "facts": [
+      { "title": "Original manufacturer", "text": "Repositioned from equipment supplier to OEM." },
+      { "title": "Made in Nigeria", "text": "Manufacturing domiciled within the country's military industrial complex." },
+      { "title": "Air · Orbit · Ground", "text": "Radar sensing, secure data links and autonomous ground platforms in one stack." },
+      { "title": "Abuja, Nigeria", "text": "Working with government agencies, defence institutions and industrial partners." }
+    ]
+  },
+  "advantage": {
+    "eyebrow": "The sovereign advantage",
+    "title": "See clearly. Know faster. Act decisively.",
+    "text": "A nation cannot be fully sovereign in the things it must depend on others to understand, build, or control. We close that gap.",
+    "cards": [
+      {
+        "label": "See",
+        "title": "Persistent sensing",
+        "text": "MiniSAR and SmartSat-X systems penetrate cloud cover, smoke and darkness for persistent, all-weather intelligence.",
+        "image": { "src": "/assets/img/missions/delivery-sar.jpg", "alt": "Synthetic aperture radar image of a coastline", "credit": "Airborne SAR imagery. NASA/JPL-Caltech", "width": 1600, "height": 600, "plain": true }
+      },
+      {
+        "label": "Know",
+        "title": "Decision-ready data",
+        "text": "Real-time, AES256-encrypted data reaches ground control stations and command centres geo-referenced and ready for action.",
+        "image": { "src": "/assets/img/operations.jpg", "alt": "Operators working in a command centre", "credit": "", "width": 1600, "height": 600, "plain": false }
+      },
+      {
+        "label": "Act",
+        "title": "Physical response",
+        "text": "Autonomous ground platforms, the X30 and M20, carry intelligence into physical response across the harshest terrain.",
+        "image": { "src": "/assets/img/robotics/quadruped-fleet.jpg", "alt": "X30 and M20 robots on rough ground", "credit": "", "width": 1600, "height": 600, "plain": true }
+      }
+    ],
+    "button": { "label": "See the systems", "href": "/service.html" }
+  },
+  "mission": {
+    "eyebrow": "From orbit to ground",
+    "title": "One mission. Four precise steps.",
+    "text": "Operational clarity from the first area of interest to the secure delivery of processed intelligence.",
+    "steps": [
+      {
+        "title": "AOI selection",
+        "text": "Define precise geographic boundaries. We optimise area-of-interest parameters for the mission at hand.",
+        "image": { "src": "/assets/img/missions/aoi-abuja.jpg", "alt": "Satellite image of Abuja, Nigeria", "credit": "Abuja, Nigeria. NASA/METI/AIST/Japan Space Systems, U.S./Japan ASTER Science Team", "width": 1600, "height": 600 }
+      },
+      {
+        "title": "Mission planning",
+        "text": "Maximise revisit frequency, coverage geometry and collection windows before a single pass is flown.",
+        "image": { "src": "/assets/img/missions/planning-ground-station.jpg", "alt": "Large ground station antenna at night", "credit": "Ground station antenna. NASA/JPL-Caltech", "width": 1600, "height": 600 }
+      },
+      {
+        "title": "In-orbit operations",
+        "text": "Monitor satellite health, payload tasking and telemetry in real time throughout the collection window.",
+        "image": { "src": "/assets/img/missions/orbit-cubesats.jpg", "alt": "Small satellites drifting in orbit above Earth", "credit": "Small satellites in orbit. NASA", "width": 1600, "height": 600 }
+      },
+      {
+        "title": "Data delivery",
+        "text": "Secure, processed, geo-referenced SAR imagery delivered within agreed service windows.",
+        "image": { "src": "/assets/img/missions/delivery-sar.jpg", "alt": "Synthetic aperture radar image of a coastline", "credit": "Airborne SAR imagery. NASA/JPL-Caltech", "width": 1600, "height": 600 }
+      }
+    ]
+  },
+  "weather": {
+    "eyebrow": "Designed in context",
+    "title": "Intelligence that survives the weather.",
+    "text": "From a tactical drone over the Niger Delta to a small satellite in orbit, Hengtai Raytech connects collection, transmission and response into one sovereign capability stack.",
+    "image": { "src": "/assets/img/operations.jpg", "alt": "Operations team monitoring systems in a control room", "credit": "", "width": 870, "height": 550 },
+    "figures": [
+      { "title": "Imaging resolution", "value": "0.1m", "count": "0.1", "suffix": "m", "text": "Fine enough to separate vehicles, vessels and structures at tactical scale." },
+      { "title": "Transmission range", "value": "30km+", "count": "30", "suffix": "km+", "text": "Encrypted real-time links from platform to ground control." },
+      { "title": "Operating minimum", "value": "-20°", "count": "-20", "suffix": "°", "text": "Ground platforms rated from -20°C to +55°C." },
+      { "title": "Environmental rating", "value": "IP67", "count": "", "suffix": "", "text": "Sealed against dust and water for field deployment." }
+    ],
+    "button": { "label": "View systems", "href": "/service.html" }
+  },
+  "systems": [
+    {
+      "eyebrow": "01 / Airborne sensing",
+      "title": "MiniSAR payload integration",
+      "text": "Orbital-grade radar imaging from tactical unmanned platforms. MiniSAR penetrates cloud cover, smoke and darkness for true 24/7 ISR.",
+      "tag": "MiniSAR · Tactical UAS",
+      "image": { "src": "/assets/img/missions/minisar-uas.jpg", "alt": "Unmanned aircraft being prepared for a night flight", "credit": "Unmanned aircraft. NASA/Ken Ulbrich", "width": 1600, "height": 600, "plain": false },
+      "link": { "label": "MiniSAR specifications", "href": "/service.html#minisar" },
+      "chips": ["Strip mode", "Spot mode", "GMTI", "DJI / ALLTECH"],
+      "note": "Mounts rapidly on standard drone interfaces and streams real-time, AES256-encrypted data to ground control stations at up to 17 Mbps."
+    },
+    {
+      "eyebrow": "02 / Orbital sensing",
+      "title": "SmartSat-X payload",
+      "text": "An ultra-lightweight X-band phased array system engineered for small satellite and MicroSat integration.",
+      "tag": "SmartSat-X · Small satellite",
+      "image": { "src": "/assets/img/missions/smartsat-smallsats.jpg", "alt": "Small satellites released beside a space station solar array", "credit": "Small satellites in orbit. NASA", "width": 1600, "height": 600, "plain": false },
+      "link": { "label": "SmartSat-X specifications", "href": "/service.html#smartsat" },
+      "chips": ["≤ 3 kg", "X-band phased array", "Strip / Spot / GMTI"],
+      "note": "Multi-mode SAR imagery from orbit, with electronic beam steering and no mechanical components."
+    },
+    {
+      "eyebrow": "03 / Autonomous ground force",
+      "title": "Robotics for the hard ground",
+      "text": "Quadruped systems that extend tactical reach, reduce personnel exposure and deliver precision capability across complex terrain.",
+      "tag": "X30 · M20",
+      "image": { "src": "/assets/img/robotics/quadruped-fleet.jpg", "alt": "X30 and M20 quadruped robots deployed across rough terrain", "credit": "", "width": 1600, "height": 600, "plain": true },
+      "link": { "label": "X30 and M20 specifications", "href": "/service.html#ground" },
+      "chips": ["X30 industrial flagship", "M20 wheel-leg hybrid", "GPS-denied navigation"],
+      "note": "Base patrol, hazardous inspection, CBRN survey, perimeter response and contested logistics, with LiDAR and stereo vision."
+    }
+  ],
+  "commitment": {
+    "eyebrow": "Our commitment",
+    "text": "We do not just deliver technology. We build capability that stays, grows and advances inside Nigeria.",
+    "button": { "label": "Why it matters", "href": "/about.html" }
+  },
+  "integration": {
+    "eyebrow": "Integration",
+    "title": "Fits the platforms you already fly.",
+    "text": "Payloads mount on standard interfaces and feed the ground control stations and command centres already in service.",
+    "button": { "label": "See specifications", "href": "/service.html" },
+    "groups": [
+      { "title": "Airborne", "items": ["DJI", "ALLTECH", "Custom UAS"] },
+      { "title": "Orbital", "items": ["Small satellite", "MicroSat"] },
+      { "title": "Ground", "items": ["X30", "M20"] },
+      { "title": "Data", "items": ["Ground control", "Command centres", "AES256"] }
+    ]
+  },
+  "faq": {
+    "eyebrow": "Frequently asked questions",
+    "title": "Questions worth asking first.",
+    "text": "If something is not covered here, reach out to the partnerships team directly.",
+    "image": { "src": "/assets/img/missions/earth-limb.jpg", "alt": "Earth's horizon seen from orbit", "credit": "", "width": 730, "height": 1140 },
+    "button": { "label": "Ask the team", "href": "/contact.html" },
+    "items": [
+      { "question": "What does Hengtai Raytech build?", "answer": "Airborne and orbital SAR sensing (MiniSAR and SmartSat-X), secure data links to ground control, and autonomous ground platforms (the X30 and M20)." },
+      { "question": "Where are the systems made?", "answer": "Unmanned aerial systems, quadruped robotics and SAR payload integration are produced and assembled in Nigeria, within the country's military industrial complex." },
+      { "question": "Which drones does MiniSAR work with?", "answer": "MiniSAR mounts on standard drone interfaces and is compatible with DJI, ALLTECH and custom drone systems." },
+      { "question": "How is mission data protected?", "answer": "Data is streamed in real time with AES256, military-grade encryption, and delivered geo-referenced to ground control stations and command centres." },
+      { "question": "Do you train our people?", "answer": "Yes. Nigerian engineers, technicians and operators sit at the centre of our delivery model, with training and technology transfer built into every engagement." }
+    ]
+  },
+  "cta": {
+    "eyebrow": "Get started",
+    "title": "Build capability that stays inside Nigeria.",
+    "note": "Tell us what you need to see, know or act on. We will map the right combination of sensing, ground and data capability.",
+    "primary": { "label": "Start a conversation", "href": "/contact.html" },
+    "secondary": { "label": "Our commitment", "href": "/about.html" }
+  }
+}

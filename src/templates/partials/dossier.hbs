@@ -1,0 +1,24 @@
+  <!-- Capability brochure -->
+  <section class="band band--{{tone}}" data-header="{{tone}}"{{#if lift}} style="position:relative;z-index:4"{{/if}}>
+    <div class="frame">
+      <div class="dossier">
+        <a class="dossier__art" href="{{$site.brochure.file}}" download aria-label="Download the capability brochure (PDF, {{$site.brochure.sizeLabel}})">
+{{#each $site.brochure.pages}}
+          <img class="dossier__page" src="{{this}}" alt="" loading="lazy" width="900" height="636">
+{{/each}}
+        </a>
+        <div class="dossier__copy">
+          <p class="eyebrow fade">{{$site.brochure.eyebrow}}</p>
+          <h2 class="title reveal">{{br $site.brochure.title}}</h2>
+          <p class="lede fade">{{$site.brochure.text}}</p>
+          <ol class="dossier__toc fade">
+{{#each $site.brochure.chapters}}
+            <li><b>{{num @index}}</b><span>{{title}}</span><em>{{page}}</em></li>
+{{/each}}
+          </ol>
+          <div class="btns fade"><a class="btn{{#if (eq tone "ink")}} btn--signal{{/if}}" href="{{$site.brochure.file}}" download>Download PDF</a><a class="btn {{#if (eq tone "ink")}}btn--ghost-signal{{else}}btn--line{{/if}}" href="{{$site.brochure.file}}" target="_blank" rel="noopener">View in browser</a></div>
+          <div class="dossier__meta fade">{{#each $site.brochure.facts}}<span class="chip">{{this}}</span>{{/each}}</div>
+        </div>
+      </div>
+    </div>
+  </section>

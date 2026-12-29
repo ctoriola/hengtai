@@ -1,0 +1,22 @@
+  <section class="band band--signal hero hero--short hero--news" data-header="signal">
+    <div class="frame">
+      <div class="hero__body pad">
+        <p class="eyebrow fade">{{intro.eyebrow}}</p>
+        <h1 class="display reveal">{{br intro.title}}</h1>
+        <p class="lede fade">{{intro.text}}</p>
+        <div class="btns fade"><a class="btn btn--line" href="/news/feed.xml">RSS feed</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band--blush" data-header="blush">
+    <div class="frame">
+{{#if posts.length}}
+{{> news-grid posts=posts featured=true}}
+{{else}}
+      <div class="statement"><p class="big">No news yet. Check back soon.</p></div>
+{{/if}}
+    </div>
+  </section>
+
+{{> dossier tone="ink"}}

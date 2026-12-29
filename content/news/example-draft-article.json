@@ -1,0 +1,19 @@
+{
+  "title": "Example draft: how to write a news article",
+  "date": "2026-12-29",
+  "draft": true,
+  "tag": "Announcement",
+  "summary": "A sample draft that shows the article format. Drafts never appear on the website. Edit it into a real announcement or delete it.",
+  "cover": {
+    "src": "/assets/img/missions/orbit-cubesats.jpg",
+    "alt": "Small satellites drifting in orbit above Earth",
+    "credit": "Small satellites in orbit. NASA",
+    "width": 1600,
+    "height": 600,
+    "plain": false
+  },
+  "author": "",
+  "body": "This is a draft. It is only visible in the website editor, so nothing here is published.\n\nWrite the opening paragraph as the most important fact: who did what, where and when.\n\n## Use headings to break up longer stories\n\nKeep paragraphs short. Link to related pages, such as [our technology](/service.html), and add images from the media library with the Image button.\n\n> A quote from a named person works well as a pull quote.\n\n- Bulleted lists suit key facts\n- such as specifications or dates\n\nWhen the article is ready, switch off **Draft** and choose Save and publish.",
+  "updated": "",
+  "seoTitle": ""
+}

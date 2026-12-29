@@ -1,0 +1,547 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hengtai Raytech Website Editor: Setup and Operating Guide</title>
+<style>
+@font-face { font-family: 'Stack Sans Notch'; font-weight: 400 700; src: url('../../assets/fonts/stack-sans-notch-latin.woff2') format('woff2'); }
+@font-face { font-family: 'Outfit'; font-weight: 400 600; src: url('../../assets/fonts/outfit-latin.woff2') format('woff2'); }
+@page { size: A4; margin: 16mm 15mm 18mm; }
+:root { --ink: #051230; --signal: #0368c8; --accent: #4ea3f0; --soft: #b7cce4; --blush: #eef4fb; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 10pt/1.5 'Outfit', Arial, sans-serif; color: var(--ink); }
+h1, h2, h3 { font-family: 'Stack Sans Notch', Arial, sans-serif; font-weight: 600; letter-spacing: -0.03em; line-height: 1; margin: 0; }
+h2 { font-size: 24pt; margin: 0 0 4mm; }
+h3 { font-size: 13pt; margin: 6mm 0 2.5mm; letter-spacing: -0.02em; }
+p { margin: 0 0 2.5mm; }
+a { color: var(--signal); }
+code { font: 8.6pt ui-monospace, Menlo, Consolas, monospace; background: var(--blush); border: 0.5pt solid var(--soft); padding: 0.2mm 1.2mm; word-break: break-all; }
+.chapter { break-before: page; }
+h3 { break-after: avoid; }
+.eyebrow { font-size: 7.5pt; letter-spacing: .16em; text-transform: uppercase; color: var(--signal); margin: 0 0 2mm; font-weight: 600; }
+.lead { font-size: 11.5pt; line-height: 1.45; max-width: 160mm; margin-bottom: 5mm; }
+
+/* cover */
+.cover { height: 263mm; background: var(--signal); color: #fff; border: 1pt solid var(--ink); display: grid; grid-template-rows: auto 1fr auto; position: relative; overflow: hidden; }
+.cover::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, transparent 0 3mm, rgba(5,18,48,.12) 3mm 3.3mm); }
+.cover > * { position: relative; }
+.cover__top { display: flex; justify-content: space-between; align-items: center; padding: 9mm 10mm; border-bottom: 1pt solid var(--ink); background: var(--signal); }
+.cover__top img { width: 26mm; }
+.cover__top span { font-size: 8pt; letter-spacing: .16em; text-transform: uppercase; }
+.cover__body { padding: 0 10mm; display: flex; flex-direction: column; justify-content: flex-end; padding-bottom: 14mm; }
+.cover h1 { font-size: 50pt; letter-spacing: -0.05em; line-height: .9; }
+.cover__body p { font-size: 13pt; max-width: 130mm; margin-top: 7mm; }
+.cover__foot { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1pt solid var(--ink); background: var(--ink); }
+.cover__foot div { padding: 5mm 10mm; border-right: 1pt solid rgba(255,255,255,.2); font-size: 8.5pt; }
+.cover__foot div:last-child { border-right: 0; }
+.cover__foot b { display: block; color: var(--accent); font-size: 7pt; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 1mm; }
+
+/* steps */
+ol.steps { list-style: none; padding: 0; margin: 0 0 4mm; counter-reset: s; border-top: 0.75pt solid var(--ink); }
+ol.steps > li { counter-increment: s; display: grid; grid-template-columns: 11mm 1fr; border-bottom: 0.5pt solid rgba(5,18,48,.2); break-inside: avoid; }
+ol.steps > li::before { content: counter(s, decimal-leading-zero); font-size: 8pt; font-weight: 600; color: var(--signal); padding: 1.4mm 0 0 1mm; font-variant-numeric: tabular-nums; }
+ol.steps > li > div { padding: 1.2mm 0; }
+ol.steps > li p:last-child { margin-bottom: 0; }
+.step-group { border: 0.75pt solid var(--ink); margin: 0 0 5mm; }
+.step-group__head { break-after: avoid; }
+.step-group__head { display: flex; align-items: baseline; gap: 4mm; background: var(--ink); color: #fff; padding: 3mm 4mm; }
+.step-group__head b { font-family: 'Stack Sans Notch'; font-size: 13pt; letter-spacing: -0.02em; font-weight: 600; }
+.step-group__head span { font-size: 8pt; opacity: .75; margin-left: auto; }
+.step-group__head i { font-style: normal; color: var(--accent); font-weight: 600; font-size: 9pt; }
+.step-group .steps { border-top: 0; margin: 0; padding: 0 4mm; }
+.step-group .steps > li:last-child { border-bottom: 0; }
+.result { margin: 0; padding: 2.5mm 4mm; background: var(--blush); border-top: 0.75pt solid var(--ink); font-size: 9pt; }
+.result b { color: var(--signal); }
+
+/* boxes */
+.note, .warn { padding: 3mm 4mm; border: 0.75pt solid var(--signal); background: #e3f0fd; margin: 0 0 4mm; font-size: 9.2pt; break-inside: avoid; }
+.warn { border-color: #8a5a00; background: #fff3d6; }
+.note b, .warn b { display: block; margin-bottom: 1mm; }
+table { width: 100%; border-collapse: collapse; margin: 0 0 4mm; font-size: 8.8pt; break-inside: auto; }
+th { text-align: left; background: var(--ink); color: #fff; font-weight: 500; padding: 1.5mm 2.5mm; font-size: 7.5pt; letter-spacing: .1em; text-transform: uppercase; }
+td { padding: 1.3mm 2.5mm; border-bottom: 0.5pt solid rgba(5,18,48,.2); vertical-align: top; }
+tr { break-inside: avoid; }
+td:first-child { font-weight: 600; }
+figure { margin: 0 0 4mm; border: 0.75pt solid var(--ink); break-inside: avoid; }
+figure img { width: 100%; display: block; max-height: 66mm; object-fit: cover; object-position: top left; }
+figcaption { padding: 2mm 3mm; font-size: 8pt; background: var(--blush); border-top: 0.75pt solid var(--ink); }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+.arch { display: grid; grid-template-columns: repeat(4, 1fr); border: 0.75pt solid var(--ink); margin: 2mm 0 5mm; }
+.arch div { padding: 3.5mm; border-right: 0.75pt solid var(--ink); font-size: 8.6pt; }
+.arch div:last-child { border-right: 0; }
+.arch b { display: block; font-family: 'Stack Sans Notch'; font-size: 12pt; letter-spacing: -0.02em; margin-bottom: 1.5mm; }
+.arch i { display: block; font-style: normal; font-size: 7pt; letter-spacing: .14em; text-transform: uppercase; color: var(--signal); font-weight: 600; margin-bottom: 1mm; }
+.toc { border-top: 0.75pt solid var(--ink); }
+.toc div { display: grid; grid-template-columns: 12mm 1fr auto; padding: 1.3mm 0; border-bottom: 0.5pt solid rgba(5,18,48,.2); font-size: 11pt; }
+.toc b { color: var(--signal); font-size: 9pt; }
+.toc span:last-child { font-size: 9pt; opacity: .6; }
+.kbd { display: inline-block; border: 0.75pt solid var(--ink); padding: 0 1.5mm; font-size: 8.5pt; background: #fff; }
+.chk { list-style: none; padding: 0; margin: 0 0 4mm; }
+.chk li { padding: 1.6mm 0 1.6mm 7mm; position: relative; border-bottom: 0.5pt solid rgba(5,18,48,.15); }
+.chk li::before { content: ''; position: absolute; left: 0; top: 2.4mm; width: 3.2mm; height: 3.2mm; border: 0.75pt solid var(--ink); }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover__top"><img src="../../assets/img/logo/hrtlogo-white.png" alt="Hengtai Raytech"><span>Website editor · Guide · December 2026</span></div>
+  <div class="cover__body">
+    <p class="eyebrow" style="color:#fff;opacity:.8">hengtairaytech.com/admin</p>
+    <h1>Run the website<br>without a developer.</h1>
+    <p>One-time setup in 12 short tasks, then everything your team needs to edit pages, publish news, manage images and answer enquiries.</p>
+  </div>
+  <div class="cover__foot">
+    <div><b>Part 1</b>How it works</div>
+    <div><b>Part 2</b>One-time setup (owner)</div>
+    <div><b>Part 3</b>Daily use, safety and fixes</div>
+  </div>
+</section>
+
+<section class="chapter">
+  <p class="eyebrow">Contents</p>
+  <h2>In this guide</h2>
+  <div class="toc">
+    <div><b>01</b><span>How the editor works</span><span>Part 1</span></div>
+    <div><b>02</b><span>Before you start: accounts and what each one does</span><span>Part 2</span></div>
+    <div><b>03</b><span>Setup tasks A to L, one action per step</span><span>Part 2</span></div>
+    <div><b>04</b><span>Setup checklist</span><span>Part 2</span></div>
+    <div><b>05</b><span>Editing pages, publishing and restoring versions</span><span>Part 3</span></div>
+    <div><b>06</b><span>Writing, scheduling and publishing news</span><span>Part 3</span></div>
+    <div><b>07</b><span>Media library and the enquiry inbox</span><span>Part 3</span></div>
+    <div><b>08</b><span>Team access, security and data</span><span>Part 3</span></div>
+    <div><b>09</b><span>Troubleshooting</span><span>Part 3</span></div>
+    <div><b>10</b><span>Settings reference</span><span>Part 3</span></div>
+  </div>
+
+  <h3 style="margin-top:7mm">Who does what</h3>
+  <table>
+    <tr><th style="width:32%">Person</th><th>Reads</th></tr>
+    <tr><td>Owner or IT lead (once)</td><td>Parts 1 and 2. Setup takes about 60 to 90 minutes, mostly waiting for DNS.</td></tr>
+    <tr><td>Editors (every day)</td><td>Part 3, sections 05 to 07.</td></tr>
+    <tr><td>Administrators</td><td>All of Part 3, including team access and settings.</td></tr>
+  </table>
+  <h3 style="margin-top:7mm">The tasks at a glance</h3>
+  <table>
+    <tr><th style="width:8%">Task</th><th>What</th><th style="width:18%">Time</th></tr>
+    <tr><td>A</td><td>Put the new code on the live branch</td><td>5 min</td></tr>
+    <tr><td>B</td><td>Create the GitHub access token</td><td>5 min</td></tr>
+    <tr><td>C</td><td>Add Upstash Redis to Vercel</td><td>5 min</td></tr>
+    <tr><td>D</td><td>Create the Resend account and add the domain</td><td>5 min</td></tr>
+    <tr><td>E</td><td>Add Resend's DNS records in cPanel</td><td>10 min + wait</td></tr>
+    <tr><td>F</td><td>Create the Resend API key</td><td>2 min</td></tr>
+    <tr><td>G</td><td>Create two secret strings</td><td>2 min</td></tr>
+    <tr><td>H</td><td>Create the deploy hook for scheduled news</td><td>2 min</td></tr>
+    <tr><td>I</td><td>Add all settings to Vercel</td><td>10 min</td></tr>
+    <tr><td>J</td><td>Redeploy the site</td><td>3 min</td></tr>
+    <tr><td>K</td><td>First sign-in and invite the team</td><td>5 min</td></tr>
+    <tr><td>L</td><td>Test the contact form end to end</td><td>5 min</td></tr>
+  </table>
+
+</section>
+
+<section class="chapter">
+  <p class="eyebrow">Part 1</p>
+  <h2>How the editor works</h2>
+  <p class="lead">The website stays a fast static site. The editor changes its content files, and every change you publish becomes a saved version. Nothing goes live until someone presses Publish.</p>
+  <div class="arch">
+    <div><i>1. Edit</i><b>Editor</b>hengtairaytech.com/admin. Sign in with an emailed link, edit with a live preview.</div>
+    <div><i>2. Save</i><b>GitHub</b>Each publish is a commit: who, when and what changed. Any version can be restored.</div>
+    <div><i>3. Build</i><b>Vercel</b>Sees the commit and rebuilds the site in about a minute.</div>
+    <div><i>4. Live</i><b>Website</b>Visitors get the new pages, news, RSS feed and sitemap.</div>
+  </div>
+  <figure><img src="img/editor.jpg" alt=""><figcaption>The page editor. Fields on the left, a live preview of the real page on the right. The preview updates as you type.</figcaption></figure>
+  <h3>What lives where</h3>
+  <table>
+    <tr><th style="width:28%">Data</th><th style="width:24%">Stored in</th><th>Why</th></tr>
+    <tr><td>Page text, news, settings</td><td>GitHub repository</td><td>Version history and one-click restore for every change.</td></tr>
+    <tr><td>Images and PDFs you upload</td><td>GitHub, under assets/uploads</td><td>Served by Vercel's global network like the rest of the site.</td></tr>
+    <tr><td>Enquiries from the contact form</td><td>Upstash Redis</td><td>Private. Never written to the repository. Kept for two years.</td></tr>
+    <tr><td>Team accounts and roles</td><td>Upstash Redis</td><td>Private. Email addresses are not published.</td></tr>
+    <tr><td>Emails (sign-in, enquiries)</td><td>Sent by Resend</td><td>Reliable delivery from your own domain.</td></tr>
+  </table>
+  <div class="warn"><b>The repository is public</b>Anyone can browse ctoriola/hengtai on GitHub, including draft articles and the history of every change. Enquiries and team emails are not affected. To keep drafts private, make the repository private: GitHub, the repository, Settings, General, Danger Zone, Change visibility. Vercel keeps deploying it.</div>
+</section>
+
+<section class="chapter">
+  <p class="eyebrow">Part 2 · Before you start</p>
+  <h2>Accounts you need</h2>
+  <p class="lead">You already have GitHub and Vercel. You will add two services, both with free tiers that comfortably cover this site.</p>
+  <table>
+    <tr><th style="width:18%">Service</th><th style="width:42%">Used for</th><th>Cost</th></tr>
+    <tr><td>GitHub</td><td>Stores content and its version history.</td><td>Free.</td></tr>
+    <tr><td>Vercel</td><td>Builds and hosts the site, runs the editor's server code.</td><td>Hobby is free but for non-commercial use only; a company site should use Pro (about $20 a month per member). Check vercel.com/pricing.</td></tr>
+    <tr><td>Upstash Redis</td><td>Enquiry inbox, team accounts, sign-in security.</td><td>Free tier is ample. Added from inside Vercel.</td></tr>
+    <tr><td>Resend</td><td>Sends sign-in links, invitations and enquiry emails.</td><td>Free tier (about 3,000 emails a month). Check resend.com/pricing.</td></tr>
+  </table>
+  <h3>Keep these to hand</h3>
+  <ul class="chk">
+    <li>Admin access to the Vercel project for hengtairaytech.com</li>
+    <li>A GitHub account with write access to ctoriola/hengtai</li>
+    <li>cPanel login for the hengtairaytech.com DNS (the Zone Editor you used to point the domain at Vercel)</li>
+    <li>The email addresses of the people who will be owners (always administrators)</li>
+    <li>A password manager or secure note for the keys you will create</li>
+  </ul>
+  <div class="note"><b>Order matters a little</b>Tasks A to H can be done in any order. Task I (adding the settings to Vercel) needs the values from B to H. Task J needs I.</div>
+</section>
+
+<section class="chapter">
+  <p class="eyebrow">Part 2 · Setup</p>
+  <h2>Tasks A to D</h2>
+
+  <div class="step-group">
+    <div class="step-group__head"><i>A</i><b>Put the new code on the live branch</b><span>GitHub</span></div>
+    <ol class="steps">
+      <li><div>Open github.com/ctoriola/hengtai in your browser.</div></li>
+      <li><div>Open the pull request for the website editor (Claude can create it for you if it does not exist yet).</div></li>
+      <li><div>Check that its base branch is the live branch, <code>claude/relaxed-goldberg-xeotqc</code>.</div></li>
+      <li><div>Press <b>Merge pull request</b>, then <b>Confirm merge</b>.</div></li>
+      <li><div>Open vercel.com, then your project, then <b>Deployments</b>. Wait for the newest deployment to show <b>Ready</b>.</div></li>
+      <li><div>Open hengtairaytech.com. The site should look exactly as before. The editor is not active yet; that is expected.</div></li>
+    </ol>
+    <p class="result"><b>Result:</b> the site now builds from content files. Nothing visible has changed.</p>
+  </div>
+
+  <div class="step-group">
+    <div class="step-group__head"><i>B</i><b>Create the GitHub access token</b><span>GitHub · gives the editor permission to save</span></div>
+    <ol class="steps">
+      <li><div>On GitHub, click your profile picture (top right), then <b>Settings</b>.</div></li>
+      <li><div>At the bottom of the left menu, click <b>Developer settings</b>.</div></li>
+      <li><div>Click <b>Personal access tokens</b>, then <b>Fine-grained tokens</b>.</div></li>
+      <li><div>Click <b>Generate new token</b>.</div></li>
+      <li><div>Token name: <code>Hengtai website editor</code>.</div></li>
+      <li><div>Expiration: choose <b>1 year</b> (or a custom date). Put a reminder in your calendar two weeks before it expires.</div></li>
+      <li><div>Resource owner: choose <b>ctoriola</b> (the owner of the repository).</div></li>
+      <li><div>Repository access: choose <b>Only select repositories</b>, then pick <b>ctoriola/hengtai</b>.</div></li>
+      <li><div>Under Permissions, Repository permissions, set <b>Contents</b> to <b>Read and write</b>.</div></li>
+      <li><div>Set <b>Deployments</b> to <b>Read-only</b>. (Metadata is set to read-only automatically.)</div></li>
+      <li><div>Leave every other permission as <b>No access</b>.</div></li>
+      <li><div>Click <b>Generate token</b>.</div></li>
+      <li><div>Copy the token (it starts with <code>github_pat_</code>) into your password manager. GitHub shows it only once.</div></li>
+    </ol>
+    <p class="result"><b>Result:</b> a token that can only read and write this one repository. If the owner is an organisation, an organisation owner may need to approve it.</p>
+  </div>
+
+  <div class="step-group">
+    <div class="step-group__head"><i>C</i><b>Add Upstash Redis to Vercel</b><span>Vercel · private storage</span></div>
+    <ol class="steps">
+      <li><div>In Vercel, open your project.</div></li>
+      <li><div>Click the <b>Storage</b> tab.</div></li>
+      <li><div>Click <b>Create Database</b> (or <b>Browse Marketplace</b>), then choose <b>Upstash</b>, then <b>Upstash for Redis</b>.</div></li>
+      <li><div>Accept the terms and pick the <b>free</b> plan.</div></li>
+      <li><div>Name it <code>hengtai-cms</code>. For the region, choose the one closest to your Vercel functions (shown under Settings, Functions); if unsure, keep the default.</div></li>
+      <li><div>Click <b>Create</b>.</div></li>
+      <li><div>When asked, connect it to the hengtairaytech.com project for <b>Production</b> (Preview is optional).</div></li>
+    </ol>
+    <p class="result"><b>Result:</b> Vercel adds the connection settings (KV_REST_API_URL and KV_REST_API_TOKEN, or UPSTASH_REDIS_REST_URL and _TOKEN) automatically. You do not need to copy them.</p>
+  </div>
+
+  <div class="step-group">
+    <div class="step-group__head"><i>D</i><b>Create the Resend account and add the domain</b><span>resend.com</span></div>
+    <ol class="steps">
+      <li><div>Go to resend.com and sign up with a work email.</div></li>
+      <li><div>In the left menu, click <b>Domains</b>, then <b>Add Domain</b>.</div></li>
+      <li><div>Enter <code>hengtairaytech.com</code>. Pick the region closest to you (for example Ireland, eu-west-1).</div></li>
+      <li><div>Click <b>Add</b>. Resend shows a list of DNS records. Keep this page open for task E.</div></li>
+    </ol>
+  </div>
+</section>
+
+<section style="margin-top:8mm">
+  <p class="eyebrow">Part 2 · Setup</p>
+  <h2>Tasks E to H</h2>
+
+  <div class="step-group">
+    <div class="step-group__head"><i>E</i><b>Add Resend's DNS records in cPanel</b><span>cPanel Zone Editor · lets you send from your domain</span></div>
+    <ol class="steps">
+      <li><div>Log in to cPanel and open <b>Zone Editor</b>, then <b>Manage</b> next to hengtairaytech.com (the same screen you used for the Vercel A record).</div></li>
+      <li><div>For each record on the Resend page, click <b>+ Add Record</b> and choose the same <b>Type</b> Resend shows (TXT or MX).</div></li>
+      <li><div><b>Name:</b> copy it from Resend. Resend shows names like <code>send</code> or <code>resend._domainkey</code>; cPanel may add <code>.hengtairaytech.com.</code> automatically, which is correct.</div></li>
+      <li><div><b>Record / value:</b> copy and paste it exactly from Resend. For the MX record, also copy the priority (usually 10).</div></li>
+      <li><div>Click <b>Add Record</b> and repeat for every record Resend lists.</div></li>
+      <li><div>Do not change or delete your existing root records (the Vercel A record, your mail MX and your existing SPF). Resend's records use the <code>send</code> subdomain and do not clash with them.</div></li>
+      <li><div>Back on Resend, click <b>Verify DNS Records</b>. Verification can take from a few minutes to a few hours. You can continue with F to H meanwhile.</div></li>
+    </ol>
+    <p class="result"><b>Result:</b> the domain shows <b>Verified</b> in Resend. Until then, emails cannot be sent from hengtairaytech.com.</p>
+  </div>
+
+  <div class="step-group">
+    <div class="step-group__head"><i>F</i><b>Create the Resend API key</b><span>resend.com</span></div>
+    <ol class="steps">
+      <li><div>In Resend, click <b>API Keys</b>, then <b>Create API Key</b>.</div></li>
+      <li><div>Name: <code>Hengtai website</code>. Permission: <b>Sending access</b>. Domain: <b>hengtairaytech.com</b>.</div></li>
+      <li><div>Click <b>Add</b> and copy the key (it starts with <code>re_</code>) into your password manager.</div></li>
+    </ol>
+  </div>
+
+  <div class="step-group">
+    <div class="step-group__head"><i>G</i><b>Create two secret strings</b><span>any computer</span></div>
+    <ol class="steps">
+      <li><div>Open your password manager and generate a random password of <b>48 characters</b> (letters and numbers). Save it as <b>CMS_SECRET</b>. It signs sign-in links and sessions.</div></li>
+      <li><div>Generate a second random password of 32 characters. Save it as <b>CRON_SECRET</b>. It protects the daily scheduled-news check.</div></li>
+      <li><div>No password manager? On Windows, open PowerShell and run <code>[Convert]::ToBase64String((1..36|%{Get-Random -Max 256}))</code>; on a Mac, open Terminal and run <code>openssl rand -base64 36</code>. Run it twice for the two secrets.</div></li>
+    </ol>
+    <p class="result"><b>Never share these.</b> Changing CMS_SECRET later signs everyone out, which is a quick way to end all sessions in an emergency.</p>
+  </div>
+
+  <div class="step-group">
+    <div class="step-group__head"><i>H</i><b>Create the deploy hook for scheduled news</b><span>Vercel</span></div>
+    <ol class="steps">
+      <li><div>In Vercel, open the project, then <b>Settings</b>, then <b>Git</b>.</div></li>
+      <li><div>Scroll to <b>Deploy Hooks</b>.</div></li>
+      <li><div>Name: <code>Scheduled news</code>. Branch: <code>claude/relaxed-goldberg-xeotqc</code>.</div></li>
+      <li><div>Click <b>Create Hook</b> and copy the URL into your password manager.</div></li>
+    </ol>
+    <p class="result"><b>Result:</b> once a day, shortly after midnight UTC (01:05 in Abuja), the site checks for articles dated that day and rebuilds if any are due.</p>
+  </div>
+</section>
+
+<section style="margin-top:8mm">
+  <p class="eyebrow">Part 2 · Setup</p>
+  <h2>Tasks I to L</h2>
+
+  <div class="step-group">
+    <div class="step-group__head"><i>I</i><b>Add all settings to Vercel</b><span>Vercel · Settings · Environment Variables</span></div>
+    <ol class="steps">
+      <li><div>In Vercel, open the project, then <b>Settings</b>, then <b>Environment Variables</b>.</div></li>
+      <li><div>For each row in the table below: type the <b>Key</b>, paste the <b>Value</b>, tick <b>Production only</b> (untick Preview and Development), and click <b>Save</b>.</div></li>
+      <li><div>Tick <b>Sensitive</b> for the token, keys and secrets so they cannot be read back.</div></li>
+    </ol>
+  </div>
+  <table>
+    <tr><th style="width:30%">Key</th><th style="width:40%">Value</th><th>From</th></tr>
+    <tr><td>GITHUB_TOKEN</td><td>github_pat_…</td><td>Task B</td></tr>
+    <tr><td>GITHUB_REPO</td><td><code>ctoriola/hengtai</code></td><td>Type it</td></tr>
+    <tr><td>GITHUB_BRANCH</td><td><code>claude/relaxed-goldberg-xeotqc</code></td><td>The live branch</td></tr>
+    <tr><td>CMS_SECRET</td><td>48 random characters</td><td>Task G</td></tr>
+    <tr><td>CMS_OWNER_EMAILS</td><td>Owner emails, separated by commas</td><td>You</td></tr>
+    <tr><td>RESEND_API_KEY</td><td>re_…</td><td>Task F</td></tr>
+    <tr><td>CMS_MAIL_FROM</td><td><code>Hengtai Raytech &lt;noreply@hengtairaytech.com&gt;</code></td><td>Type it</td></tr>
+    <tr><td>CMS_NOTIFY_EMAILS</td><td>Who gets enquiry alerts, e.g. partnerships@hengtairaytech.com</td><td>Optional</td></tr>
+    <tr><td>CMS_PUBLIC_URL</td><td><code>https://hengtairaytech.com</code></td><td>Type it</td></tr>
+    <tr><td>CRON_SECRET</td><td>32 random characters</td><td>Task G</td></tr>
+    <tr><td>VERCEL_DEPLOY_HOOK_URL</td><td>https://api.vercel.com/v1/integrations/deploy/…</td><td>Task H</td></tr>
+  </table>
+  <div class="warn"><b>Why Production only</b>Preview deployments with these settings would save straight to the live branch. Keeping them on Production means only the real site can publish.</div>
+
+  <div class="step-group">
+    <div class="step-group__head"><i>J</i><b>Redeploy the site</b><span>Vercel · settings apply to new deployments only</span></div>
+    <ol class="steps">
+      <li><div>In Vercel, open <b>Deployments</b>.</div></li>
+      <li><div>On the newest Production deployment, click the <b>⋯</b> menu, then <b>Redeploy</b>, then confirm.</div></li>
+      <li><div>Wait for <b>Ready</b> (about a minute).</div></li>
+    </ol>
+  </div>
+
+  <div class="step-group">
+    <div class="step-group__head"><i>K</i><b>First sign-in and invite the team</b><span>hengtairaytech.com/admin</span></div>
+    <ol class="steps">
+      <li><div>Open <code>https://hengtairaytech.com/admin</code>.</div></li>
+      <li><div>Enter an owner email (one from CMS_OWNER_EMAILS) and click <b>Email me a sign-in link</b>.</div></li>
+      <li><div>Open the email "Your sign-in link for the Hengtai Raytech website" and click <b>Sign in to the editor</b>.</div></li>
+      <li><div>Click <b>Continue to the editor</b>. The dashboard opens; the status should say <b>Live</b>.</div></li>
+      <li><div>In the left menu, open <b>Team</b>, click <b>+ Invite</b>, enter a colleague's email, name and role, then <b>Send invitation</b>.</div></li>
+    </ol>
+  </div>
+
+  <div class="step-group">
+    <div class="step-group__head"><i>L</i><b>Test the contact form end to end</b><span>public site + editor</span></div>
+    <ol class="steps">
+      <li><div>Open hengtairaytech.com/contact.html in a private browser window.</div></li>
+      <li><div>Fill in the form with your own details, write "Test", and click <b>Send enquiry</b>. You should see "Enquiry received."</div></li>
+      <li><div>Check the notification arrived at the CMS_NOTIFY_EMAILS (or partnerships) inbox, and the acknowledgement arrived at your own address.</div></li>
+      <li><div>In the editor, open <b>Inbox</b>. Your test is there. Delete it (administrators only).</div></li>
+    </ol>
+    <p class="result"><b>Setup is complete.</b> Use the checklist on the next page to confirm.</p>
+  </div>
+</section>
+
+<section class="chapter">
+  <p class="eyebrow">Part 2 · Check</p>
+  <h2>Setup checklist</h2>
+  <ul class="chk">
+    <li>The pull request is merged and the site looks the same as before</li>
+    <li>GitHub token created with Contents read and write and Deployments read, on ctoriola/hengtai only; expiry reminder in the calendar</li>
+    <li>Upstash Redis created and connected to the project</li>
+    <li>Resend shows hengtairaytech.com as Verified</li>
+    <li>All eleven settings added to Vercel, for Production only</li>
+    <li>Site redeployed after adding the settings</li>
+    <li>Owner signed in; the dashboard status says Live</li>
+    <li>At least one colleague invited</li>
+    <li>Test enquiry received in the inbox and by email, then deleted</li>
+    <li>Decided whether to make the GitHub repository private (see Part 1)</li>
+  </ul>
+  <figure><img src="img/login.jpg" alt=""><figcaption>The sign-in page. There are no passwords: each sign-in uses a fresh link that works once and expires after 15 minutes.</figcaption></figure>
+</section>
+
+<section class="chapter">
+  <p class="eyebrow">Part 3 · Daily use</p>
+  <h2>Edit a page</h2>
+  <div class="step-group">
+    <div class="step-group__head"><i>05</i><b>Change text, images or buttons</b><span>Editors and administrators</span></div>
+    <ol class="steps">
+      <li><div>Sign in at hengtairaytech.com/admin.</div></li>
+      <li><div>Click <b>Pages</b>, then the page (Home, About, Technology, Contact or Page not found).</div></li>
+      <li><div>Click a section name (for example <b>Hero</b>) to open it. The first section opens automatically.</div></li>
+      <li><div>Change the text. The preview on the right updates within a second.</div></li>
+      <li><div>To force a line break in a heading, press <span class="kbd">Enter</span> inside the heading box.</div></li>
+      <li><div>To change an image, click its thumbnail or <b>Choose image</b>, then pick one or upload a new one.</div></li>
+      <li><div>Always fill <b>Image description</b>: a short sentence that describes the picture for blind visitors and search engines.</div></li>
+      <li><div>Lists (cards, steps, questions) have <b>↑ ↓ ×</b> buttons to reorder or remove items, and <b>+ Add</b> at the bottom.</div></li>
+      <li><div>Use <b>Desktop</b> and <b>Mobile</b> above the preview to check both layouts.</div></li>
+      <li><div>Click <b>Publish changes</b> (or press <span class="kbd">Ctrl</span> + <span class="kbd">S</span>, or <span class="kbd">⌘</span> + <span class="kbd">S</span> on a Mac).</div></li>
+      <li><div>Optionally describe the change, for example "Updated MiniSAR range", then click <b>Publish</b>.</div></li>
+      <li><div>The status at the top right shows <b>Updating</b>, then <b>Live</b> after about a minute.</div></li>
+    </ol>
+  </div>
+  <div class="two">
+    <div class="note"><b>If something is wrong</b>Publishing is blocked until required fields are filled and text fits its limit. A red box lists each problem; click one to jump to the field.</div>
+    <div class="note"><b>Nothing is lost</b>Unsaved edits are kept on your device. If your browser closes, reopen the page and choose <b>Restore them</b>.</div>
+  </div>
+  <h3>Undo a change: restore an earlier version</h3>
+  <ol class="steps">
+    <li><div>Open the page in the editor and click <b>History</b>.</div></li>
+    <li><div>Each row shows who published, when, and their note.</div></li>
+    <li><div><b>Preview</b> shows that version on the right without changing your form.</div></li>
+    <li><div><b>Load into editor</b> puts that version into the form so you can adjust it before publishing.</div></li>
+    <li><div><b>Restore</b> makes that version live straight away. The current version stays in the history.</div></li>
+  </ol>
+  <div class="note"><b>If two people edit the same page</b>The second person to publish is told someone else published first, so no one overwrites a colleague by accident. Load the latest version, then restore your draft from the note at the top.</div>
+</section>
+
+<section class="chapter">
+  <p class="eyebrow">Part 3 · Daily use</p>
+  <h2>News and press</h2>
+  <figure><img src="img/news.jpg" alt="" style="max-height:52mm"><figcaption>Writing an article. The preview shows the finished article page.</figcaption></figure>
+  <div class="step-group">
+    <div class="step-group__head"><i>06</i><b>Write and publish an article</b></div>
+    <ol class="steps">
+      <li><div>Click <b>News</b>, then <b>+ New article</b>.</div></li>
+      <li><div>Type the <b>Headline</b>. The web address fills in automatically from it; you can edit it before the first publish. Changing it after publishing breaks links already shared.</div></li>
+      <li><div>Set the <b>Publish date</b>. Today's date publishes immediately; a future date schedules it.</div></li>
+      <li><div>Leave <b>Draft</b> switched on while you are still writing. Drafts are never shown on the website.</div></li>
+      <li><div>Choose a <b>Category</b> and write a one or two sentence <b>Summary</b>. It appears on the news list, in Google and when the link is shared.</div></li>
+      <li><div>Add a <b>Cover image</b> with its description.</div></li>
+      <li><div>Write the article. Toolbar: <b>H2</b> heading, <b>B</b> bold, <b>I</b> italic, <b>Link</b>, lists, quote and <b>Image</b>.</div></li>
+      <li><div>Click <b>Save and publish</b>, add a note and click <b>Publish</b>. With Draft on, this saves without publishing.</div></li>
+      <li><div>When the article is ready, switch <b>Draft</b> off and click <b>Save and publish</b> again.</div></li>
+    </ol>
+  </div>
+  <table>
+    <tr><th style="width:24%">Status</th><th>Meaning</th></tr>
+    <tr><td>Draft</td><td>Only visible in the editor (and on GitHub while the repository is public).</td></tr>
+    <tr><td>Scheduled</td><td>Not a draft, dated in the future. It goes live automatically on that date, shortly after 01:00 Abuja time.</td></tr>
+    <tr><td>Published</td><td>Live on /news.html, with its own page, in the RSS feed and the sitemap. The <b>News</b> menu link and the home page's latest-news section appear once the first article is published.</td></tr>
+  </table>
+  <div class="note"><b>The example draft</b>The editor includes one draft called "Example draft: how to write a news article". It is never published. Edit it into a real story or delete it.</div>
+</section>
+
+<section class="chapter">
+  <p class="eyebrow">Part 3 · Daily use</p>
+  <h2>Media and enquiries</h2>
+  <div class="two">
+    <div>
+      <h3 style="margin-top:0">07a · Upload images and files</h3>
+      <ol class="steps">
+        <li><div>Click <b>Media</b>.</div></li>
+        <li><div>Drag files onto the dashed box, or click <b>Choose files</b>.</div></li>
+        <li><div>Photos are resized to at most 2400 pixels and converted to WebP automatically.</div></li>
+        <li><div>Allowed: JPG, PNG, WebP, AVIF, PDF, MP4, WebM. Up to 4.4 MB each after resizing.</div></li>
+        <li><div>Not allowed: SVG (security) and iPhone HEIC (export as JPG first).</div></li>
+        <li><div>Click a file to see where it is used, copy its link or delete it.</div></li>
+        <li><div>A file still used on a page cannot be deleted; replace it there first.</div></li>
+      </ol>
+    </div>
+    <div>
+      <h3 style="margin-top:0">07b · Answer an enquiry</h3>
+      <ol class="steps">
+        <li><div>New enquiries arrive by email and in <b>Inbox</b>; the menu shows a count.</div></li>
+        <li><div>Click an enquiry to read it. It is marked <b>Read</b>.</div></li>
+        <li><div>Click <b>Reply by email</b>. Your email app opens with a reply ready; the enquiry is marked <b>Replied</b>.</div></li>
+        <li><div>Add <b>Team notes</b> (never sent to the sender) and click <b>Save notes</b>.</div></li>
+        <li><div>Click <b>Archive</b> when it is handled.</div></li>
+        <li><div><b>Export CSV</b> downloads every enquiry for Excel or your CRM.</div></li>
+        <li><div>You can also simply reply to the notification email: its reply-to is the sender.</div></li>
+      </ol>
+    </div>
+  </div>
+  <figure><img src="img/inbox.jpg" alt=""><figcaption>The inbox, with an example enquiry. Messages are stored privately and removed automatically after two years.</figcaption></figure>
+  <div class="note"><b>Spam protection</b>The form has a hidden trap field, ignores submissions sent faster than a person can type, and accepts at most five messages an hour from one connection. If the server cannot be reached, the form opens the visitor's email app instead, so no enquiry is lost.</div>
+</section>
+
+<section class="chapter">
+  <p class="eyebrow">Part 3 · Administration</p>
+  <h2>Team, security and data</h2>
+  <h3>08a · Roles</h3>
+  <table>
+    <tr><th style="width:22%">Role</th><th>Can</th></tr>
+    <tr><td>Editor</td><td>Edit pages, write and publish news, upload and delete media, read and handle enquiries, restore versions.</td></tr>
+    <tr><td>Administrator</td><td>Everything editors can, plus Site settings (contact details, footer, brochure, enquiry form options), the Team page and deleting enquiries.</td></tr>
+    <tr><td>Owner</td><td>An administrator listed in CMS_OWNER_EMAILS in Vercel. Cannot be removed or demoted from inside the editor.</td></tr>
+  </table>
+  <h3>08b · When someone leaves</h3>
+  <ol class="steps">
+    <li><div>Open <b>Team</b>.</div></li>
+    <li><div>Click <b>Remove</b> next to their name and confirm. They are signed out at once and cannot request new links.</div></li>
+    <li><div>If they were an owner, also remove their email from CMS_OWNER_EMAILS in Vercel and redeploy.</div></li>
+  </ol>
+  <h3>08c · Built-in protections</h3>
+  <table>
+    <tr><th style="width:30%">Area</th><th>Protection</th></tr>
+    <tr><td>Sign-in</td><td>No passwords to steal or reuse. Links work once, expire in 15 minutes, and the email does not reveal whether an address has access. Link requests are rate-limited.</td></tr>
+    <tr><td>Email link scanners</td><td>Opening the link does not sign in by itself; a person must click Continue. Microsoft Safe Links and similar scanners cannot use up the link.</td></tr>
+    <tr><td>Sessions</td><td>12 hours, in a secure cookie that scripts cannot read. <b>All devices</b> (bottom left) signs you out everywhere; administrators can do this for anyone.</td></tr>
+    <tr><td>Saves</td><td>Checked against the same rules in the browser, on the server and at build time. Version conflicts are detected.</td></tr>
+    <tr><td>Uploads</td><td>File types checked from their content, not their name. Scriptable formats (SVG) refused.</td></tr>
+    <tr><td>Articles</td><td>Raw HTML and script links in article text are removed.</td></tr>
+    <tr><td>Exports</td><td>CSV cells are protected against spreadsheet formula injection.</td></tr>
+    <tr><td>Search engines</td><td>/admin and /api are excluded from indexing.</td></tr>
+  </table>
+  <h3>08d · Yearly upkeep</h3>
+  <ol class="steps">
+    <li><div>Before the GitHub token expires: create a new one (task B), replace GITHUB_TOKEN in Vercel, redeploy, then delete the old token.</div></li>
+    <li><div>Review the Team page and remove anyone who no longer needs access.</div></li>
+  </ol>
+</section>
+
+<section class="chapter">
+  <p class="eyebrow">Part 3 · Fixes</p>
+  <h2>Troubleshooting</h2>
+  <table>
+    <tr><th style="width:34%">What you see</th><th>What to do</th></tr>
+    <tr><td>"GitHub is not configured"</td><td>GITHUB_TOKEN or GITHUB_REPO is missing in Vercel, or the site was not redeployed after adding them (task J).</td></tr>
+    <tr><td>"GitHub refused the request (401 or 403)"</td><td>The token expired, was revoked, or lacks Contents read and write. Create a new one (task B).</td></tr>
+    <tr><td>"Branch … not found"</td><td>GITHUB_BRANCH does not match the live branch name exactly.</td></tr>
+    <tr><td>"No data store connected"</td><td>Upstash is not connected to the project (task C), or the site was not redeployed.</td></tr>
+    <tr><td>"Email is not configured" or no sign-in email</td><td>RESEND_API_KEY is missing, or the domain is not yet Verified in Resend (task E). Check spam and junk folders. Resend's Logs page shows every send attempt.</td></tr>
+    <tr><td>"CMS_SECRET is not set"</td><td>Add it (task G), at least 32 characters, then redeploy.</td></tr>
+    <tr><td>No email for an address you expect</td><td>That address has no access. Invite it from Team, or add it to CMS_OWNER_EMAILS.</td></tr>
+    <tr><td>"This sign-in link has already been used"</td><td>Request a new link. Each link works once.</td></tr>
+    <tr><td>Published, but the site has not changed</td><td>Wait two minutes and refresh. If the status shows Update failed, open Vercel, Deployments, the failed build, and read the log; then restore the previous version from History.</td></tr>
+    <tr><td>Status always shows "Status unknown"</td><td>The token lacks Deployments read-only, or the Vercel GitHub integration is disconnected.</td></tr>
+    <tr><td>"File is too large"</td><td>Compress the file below 4.4 MB (for PDFs, use "Reduce file size" in your PDF app).</td></tr>
+    <tr><td>Scheduled article did not appear</td><td>Check CRON_SECRET and VERCEL_DEPLOY_HOOK_URL in Vercel, and that the article is not a draft. Publishing any change also releases articles that are due.</td></tr>
+    <tr><td>A new image shows in the editor but not on the site</td><td>New uploads appear on the public site after the next update (about a minute).</td></tr>
+  </table>
+</section>
+
+<section class="chapter">
+  <p class="eyebrow">Part 3 · Reference</p>
+  <h2>Settings reference</h2>
+  <p>Administrators find these under <b>Site settings</b>. They apply across the whole site.</p>
+  <table>
+    <tr><th style="width:28%">Section</th><th>Controls</th></tr>
+    <tr><td>Company and contact</td><td>Name, web address, slogan, description for search engines, public email, phone numbers, location.</td></tr>
+    <tr><td>Sharing image</td><td>The picture shown when pages are shared on LinkedIn, X or WhatsApp (1200 × 630 pixels).</td></tr>
+    <tr><td>Header and footer</td><td>The header button, footer tagline and the footer's Systems links.</td></tr>
+    <tr><td>Capability brochure</td><td>The PDF, its thumbnails, contents and facts. Clear the PDF to hide every brochure link and section.</td></tr>
+    <tr><td>Enquiry form</td><td>The two drop-down lists, the thank-you message and the automatic acknowledgement email.</td></tr>
+    <tr><td>News section</td><td>Menu label and the heading and intro on the news page.</td></tr>
+  </table>
+  <h3>For developers</h3>
+  <p>Run the site and editor locally with <code>npm install</code> then <code>npm run dev</code>, and open localhost:3000/admin (sign in as owner@example.com; the link prints in the terminal). Run <code>npm test</code> before changing templates or server code. The README in the repository explains the structure; templates are in src/templates, content in content/, and every editable field is defined once in cms/schema.js.</p>
+  <figure style="margin-top:6mm"><img src="img/history.jpg" alt=""><figcaption>Version history. Every published change is kept, with its author and note.</figcaption></figure>
+</section>
+
+</body>
+</html>

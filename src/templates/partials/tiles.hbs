@@ -1,0 +1,8 @@
+        <div class="tiles">
+{{#each tiles}}
+          <div class="tile fade">
+            <div class="tile__head"><span class="tile__icon"></span><h3>{{title}}</h3></div>
+            <div class="tile__body"><span class="tile__value"{{#if count}} data-count="{{count}}" data-suffix="{{suffix}}"{{/if}}>{{value}}</span>{{text}}</div>
+          </div>
+{{/each}}
+        </div>

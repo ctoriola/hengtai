@@ -1,0 +1,105 @@
+  <!-- Hero -->
+  <section class="band band--signal hero hero--short hero--photo" data-header="signal">
+    <div class="hero-photo">
+      <picture>
+{{#if hero.mobileImage.src}}
+        <source media="(max-width: 960px)" srcset="{{hero.mobileImage.src}}" width="{{hero.mobileImage.width}}" height="{{hero.mobileImage.height}}">
+{{/if}}
+        <img src="{{hero.image.src}}" alt="{{hero.image.alt}}" width="{{hero.image.width}}" height="{{hero.image.height}}" fetchpriority="high">
+      </picture>
+    </div>
+    <div class="frame">
+      <div class="hero__body pad">
+        <p class="eyebrow fade">{{hero.eyebrow}}</p>
+        <h1 class="display reveal">{{br hero.title}}</h1>
+        <p class="lede fade">{{hero.text}}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Position -->
+  <section class="band band--blush" data-header="blush">
+    <div class="frame">
+      <div class="statement">
+        <p class="eyebrow fade">{{position.eyebrow}}</p>
+        <p class="big reveal">{{br position.statement}}</p>
+        <div class="cols fade">
+{{#each position.columns}}
+          <p>{{this}}</p>
+{{/each}}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- At a glance -->
+  <section class="band band--ink" data-header="ink">
+    <div class="frame">
+{{> glance block=glance}}
+    </div>
+  </section>
+
+  <!-- Pillars -->
+  <section class="band band--blush" data-header="blush">
+    <div class="frame pad">
+      <div class="head-block">
+        <p class="eyebrow fade">{{pillars.eyebrow}}</p>
+        <h2 class="title reveal">{{br pillars.title}}</h2>
+        <p class="lede fade">{{pillars.text}}</p>
+      </div>
+      <div class="cards">
+{{#each pillars.cards}}
+        <article class="card{{#if image.src}} card--media{{/if}} fade">
+          <div class="card__bar"><b>{{num @index}}</b><span>{{label}}</span></div>
+{{#if image.src}}
+          {{> figure class="card__media" image=image}}
+{{/if}}
+          <div class="card__body"><h3>{{title}}</h3><p>{{text}}</p></div>
+        </article>
+{{/each}}
+      </div>
+      <div class="after-cards"></div>
+    </div>
+  </section>
+
+  <!-- DICON alignment -->
+  <section class="band band--ink" data-header="ink">
+    <div class="frame">
+      <div class="head-block pad">
+        <p class="eyebrow fade">{{dicon.eyebrow}}</p>
+        <h2 class="title reveal">{{br dicon.title}}</h2>
+        <p class="lede fade">{{dicon.text}}</p>
+      </div>
+      <div class="split">
+        <div class="split__media">
+          <img src="{{dicon.image.src}}" alt="{{dicon.image.alt}}" loading="lazy" width="{{dicon.image.width}}" height="{{dicon.image.height}}"{{#if dicon.image.plain}} style="filter:none;mix-blend-mode:normal"{{/if}}>
+        </div>
+{{> tiles tiles=dicon.tiles}}
+      </div>
+      <div style="height:120px"></div>
+    </div>
+  </section>
+
+  <!-- Ways to engage -->
+  <section class="band band--blush" data-header="blush">
+    <div class="frame pad">
+      <div class="head-block">
+        <p class="eyebrow fade">{{engage.eyebrow}}</p>
+        <h2 class="title reveal">{{br engage.title}}</h2>
+        <p class="lede fade">{{engage.text}}</p>
+      </div>
+      <div class="cards cards--4">
+{{#each engage.cards}}
+        <article class="card fade">
+          <div class="card__bar"><b>{{num @index}}</b><span>{{label}}</span></div>
+          <div class="card__body"><h3>{{title}}</h3><p>{{text}}</p></div>
+        </article>
+{{/each}}
+      </div>
+      <div class="after-cards"></div>
+    </div>
+  </section>
+
+{{> dossier tone="ink"}}
+
+{{> cta}}

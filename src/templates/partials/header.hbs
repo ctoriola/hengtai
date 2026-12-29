@@ -1,0 +1,15 @@
+<header class="site-header">
+  <div class="frame">
+    <a class="brand" href="/" aria-label="{{site.name}} home"><img class="brand__logo brand__logo--white" src="/assets/img/logo/hrtlogo-white.png" alt="{{site.name}}" width="142" height="114"><img class="brand__logo brand__logo--blue" src="/assets/img/logo/hrtlogo-blue.png" alt="" width="142" height="114"></a>
+    <nav class="nav" aria-label="Primary">
+{{#each nav}}
+      <a{{#if active}} class="is-active" aria-current="page"{{/if}} href="{{href}}">{{label}}</a>
+{{/each}}
+{{#if site.brochure.file}}
+      <a class="nav__dl" href="{{site.brochure.file}}" download>Brochure</a>
+{{/if}}
+    </nav>
+    <a class="header-cta" href="{{site.header.cta.href}}">{{site.header.cta.label}}</a>
+    <button class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+  </div>
+</header>

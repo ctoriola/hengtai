@@ -1,0 +1,15 @@
+      <div class="posts{{#if featured}} posts--featured{{/if}}">
+{{#each posts}}
+        <article class="post fade">
+          <a class="post__link" href="/news/{{slug}}.html">
+            <figure class="post__media duo{{#if cover.plain}} duo--plain{{/if}}">{{#if cover.src}}<img src="{{cover.src}}" alt="{{cover.alt}}" loading="lazy"{{#if cover.width}} width="{{cover.width}}" height="{{cover.height}}"{{/if}}>{{/if}}</figure>
+            <div class="post__body">
+              <p class="post__meta"><time datetime="{{date this.date "iso"}}">{{date this.date}}</time>{{#if tag}}<span>{{tag}}</span>{{/if}}</p>
+              <h3>{{title}}</h3>
+              <p>{{summary}}</p>
+              <span class="post__more">Read article</span>
+            </div>
+          </a>
+        </article>
+{{/each}}
+      </div>

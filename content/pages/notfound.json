@@ -1,0 +1,8 @@
+{
+  "seo": { "title": "Page not found | Hengtai Raytech", "description": "The page you were looking for is not here." },
+  "eyebrow": "Error 404",
+  "title": "Off the map.",
+  "text": "The page you were looking for is not here. It may have moved, or the link may be mistyped.",
+  "primary": { "label": "Back to home", "href": "/" },
+  "secondary": { "label": "Our technology", "href": "/service.html" }
+}

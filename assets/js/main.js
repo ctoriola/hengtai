@@ -71,32 +71,74 @@ if (tintTargets.length) {
   setTint();
 }
 
-// Contact form → prefilled email
-document.querySelector('#enquiry')?.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const data = new FormData(event.currentTarget);
-  const subject = `Hengtai Raytech enquiry: ${data.get('interest')}`;
-  const body = [
-    'Hello Hengtai Raytech team,',
-    '',
-    'I would like to discuss the following capability:',
-    `${data.get('interest')}`,
-    '',
-    `Way to engage: ${data.get('engagement') || 'Not specified'}`,
-    '',
-    'CONTACT DETAILS',
-    `Name: ${data.get('name')}`,
-    `Organisation: ${data.get('organisation')}`,
-    `Work email: ${data.get('email')}`,
-    '',
-    'MISSION REQUIREMENTS',
-    data.get('message') || 'Not provided',
-    '',
-    'Kind regards,',
-    `${data.get('name')}`,
-  ].join('\n');
-  window.location.href = `mailto:partnerships@hengtairaytech.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-});
+// Contact form: sends to the enquiry inbox; falls back to a prefilled email if the server cannot be reached
+const enquiry = document.querySelector('#enquiry');
+if (enquiry) {
+  const status = enquiry.querySelector('.form__status');
+  const started = enquiry.querySelector('[name=started]');
+  if (started) started.value = String(Date.now());
+  const to = enquiry.dataset.email || 'partnerships@hengtairaytech.com';
+  const say = (msg, tone) => {
+    if (!status) return;
+    status.hidden = false;
+    status.dataset.tone = tone || '';
+    status.textContent = '';
+    status.append(...(Array.isArray(msg) ? msg : [msg]));
+  };
+  const mailtoFor = (data) => {
+    const subject = `Hengtai Raytech enquiry: ${data.get('interest')}`;
+    const body = [
+      'Hello Hengtai Raytech team,', '',
+      'I would like to discuss the following capability:', `${data.get('interest')}`, '',
+      `Way to engage: ${data.get('engagement') || 'Not specified'}`, '',
+      'CONTACT DETAILS', `Name: ${data.get('name')}`, `Organisation: ${data.get('organisation')}`, `Work email: ${data.get('email')}`, '',
+      'MISSION REQUIREMENTS', data.get('message') || 'Not provided', '',
+      'Kind regards,', `${data.get('name')}`,
+    ].join('\n');
+    return `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+  const done = () => {
+    const box = document.createElement('div');
+    box.className = 'form__done';
+    box.setAttribute('tabindex', '-1');
+    const h3 = document.createElement('h3');
+    h3.textContent = enquiry.dataset.successTitle || 'Enquiry received.';
+    const p = document.createElement('p');
+    p.textContent = enquiry.dataset.successText || 'Thank you. The team will reply to you directly.';
+    box.append(h3, p);
+    enquiry.replaceWith(box);
+    box.focus();
+  };
+  const params = new URLSearchParams(location.search);
+  if (params.get('sent')) done();
+  else if (params.get('error')) say('Your enquiry could not be sent. Please check the details and try again, or email us directly.', 'error');
+
+  enquiry.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!enquiry.reportValidity()) return;
+    const data = new FormData(enquiry);
+    const button = enquiry.querySelector('[type=submit]');
+    enquiry.classList.add('is-sending');
+    button.disabled = true;
+    say('Sending…');
+    try {
+      const res = await fetch(enquiry.action, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.fromEntries(data)) });
+      const result = await res.json().catch(() => ({}));
+      if (res.ok) return done();
+      if (res.status >= 500 || res.status === 404) throw new Error('server');
+      const link = document.createElement('a');
+      link.href = mailtoFor(data);
+      link.textContent = 'email us directly';
+      say([`${result.error || 'Your enquiry could not be sent.'} You can also `, link, '.'], 'error');
+    } catch {
+      say('We could not reach our server, so your email app will open with the enquiry ready to send.', 'error');
+      window.location.href = mailtoFor(data);
+    } finally {
+      enquiry.classList.remove('is-sending');
+      button.disabled = false;
+    }
+  });
+}
 
 document.querySelectorAll('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 

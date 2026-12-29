@@ -1,0 +1,76 @@
+{
+  "name": "Hengtai Raytech",
+  "url": "https://hengtairaytech.com",
+  "slogan": "Capability, Owned.",
+  "alternateNames": ["恒泰睿科", "Hengtai Raytech Nigeria"],
+  "description": "Nigerian defence industry partner that designs, builds and deploys SAR sensing, orbital payloads and autonomous ground robotics.",
+  "knowsAbout": [
+    "Synthetic aperture radar",
+    "Intelligence, surveillance and reconnaissance",
+    "Small satellite payloads",
+    "Quadruped robotics",
+    "Ground moving target indication",
+    "Defence manufacturing"
+  ],
+  "contact": {
+    "email": "partnerships@hengtairaytech.com",
+    "phones": ["+234 806 409 7009", "+234 816 629 5770"],
+    "location": "Abuja, Nigeria",
+    "city": "Abuja",
+    "countryCode": "NG"
+  },
+  "social": {
+    "image": "/assets/img/og-image.jpg",
+    "imageAlt": "Hengtai Raytech: Capability, owned. Sovereign SAR sensing, orbital payloads and ground robotics, built in Nigeria."
+  },
+  "header": {
+    "cta": { "label": "Partner with us", "href": "/contact.html" }
+  },
+  "footer": {
+    "tagline": "Sovereign sensing, orbital and ground systems. Built for the terrain. Built to stay.",
+    "systems": [
+      { "label": "MiniSAR", "href": "/service.html#minisar" },
+      { "label": "SmartSat-X", "href": "/service.html#smartsat" },
+      { "label": "X30 / M20", "href": "/service.html#ground" }
+    ]
+  },
+  "brochure": {
+    "file": "/assets/docs/hengtai-raytech-capability-brochure-2026.pdf",
+    "sizeLabel": "4.4 MB",
+    "eyebrow": "Corporate capability brochure · 2026",
+    "title": "The full brief, in one document.",
+    "text": "Company, technology, operations and ways of working together, with full specifications for MiniSAR, SmartSat-X, X30 and M20. Ready to share with command and procurement teams.",
+    "pages": [
+      "/assets/img/brochure/p10.jpg",
+      "/assets/img/brochure/p8.jpg",
+      "/assets/img/brochure/p5.jpg",
+      "/assets/img/brochure/p1.jpg"
+    ],
+    "chapters": [
+      { "title": "Company", "page": "p. 02" },
+      { "title": "Technology", "page": "p. 05" },
+      { "title": "Operations", "page": "p. 10" },
+      { "title": "Working together", "page": "p. 12" }
+    ],
+    "facts": ["14 pages", "PDF · 4.4 MB", "A4 landscape"]
+  },
+  "enquiry": {
+    "interests": [
+      "MiniSAR payload integration",
+      "SmartSat-X orbital sensing",
+      "X30 / M20 ground systems",
+      "Co-production or joint R&D",
+      "Workforce development"
+    ],
+    "engagements": ["Procurement", "Co-production", "Joint R&D", "Workforce development", "Not sure yet"],
+    "successTitle": "Enquiry received.",
+    "successText": "Thank you. The partnerships team will reply to you directly, usually within two working days.",
+    "autoReply": true
+  },
+  "news": {
+    "navLabel": "News",
+    "eyebrow": "News and press",
+    "title": "Updates from Hengtai Raytech.",
+    "text": "Programme milestones, partnerships and announcements from our teams in Nigeria."
+  }
+}

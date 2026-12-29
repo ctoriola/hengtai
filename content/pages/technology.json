@@ -1,0 +1,126 @@
+{
+  "seo": {
+    "title": "MiniSAR, SmartSat-X & X30/M20 Robotics | Hengtai Raytech",
+    "description": "MiniSAR drone radar with 0.1 m imaging, the SmartSat-X X-band satellite SAR payload and X30/M20 quadruped robots for ISR, border security and ground response."
+  },
+  "hero": {
+    "eyebrow": "Technology platform",
+    "title": "See. Know.\nAct.",
+    "text": "Integrated systems for persistent intelligence, secure data and physical response across air, orbit and ground.",
+    "video": {
+      "label": "MiniSAR-equipped drone flying beside a patrol ship and landing on its helipad",
+      "poster": "/assets/video/minisar-flight-poster.jpg",
+      "mobile": "/assets/video/minisar-flight-720.mp4",
+      "webm": "/assets/video/minisar-flight-1280.webm",
+      "mp4": "/assets/video/minisar-flight-1280.mp4",
+      "name": "MiniSAR drone flight at sea",
+      "description": "A MiniSAR-equipped drone flies beside a patrol ship and lands on its helipad.",
+      "uploadDate": "2026-10-08",
+      "duration": "PT25S"
+    }
+  },
+  "subnav": {
+    "label": "On this page",
+    "minisar": "MiniSAR",
+    "smartsat": "SmartSat-X",
+    "ground": "X30 & M20",
+    "integration": "Integration",
+    "applications": "Applications"
+  },
+  "minisar": {
+    "eyebrow": "01 / Airborne sensing",
+    "title": "MiniSAR payload integration",
+    "lede": "Orbital-grade radar imaging from tactical unmanned platforms, fully commercialised and compatible with DJI, ALLTECH and custom drone systems.",
+    "body": "MiniSAR penetrates cloud cover, smoke and darkness for true 24/7 ISR. It mounts rapidly on standard drone interfaces and streams real-time encrypted data to ground control stations.",
+    "chips": ["Strip mode", "Spot mode", "GMTI", "DJI / ALLTECH"],
+    "image": { "src": "/assets/img/missions/minisar-uas.jpg", "alt": "Unmanned aircraft on a runway being prepared for a night flight", "credit": "Unmanned aircraft. NASA/Ken Ulbrich", "width": 1600, "height": 600 },
+    "specs": [
+      { "label": "Imaging resolution", "value": "≤ 0.1 m" },
+      { "label": "Data encryption", "value": "AES256" },
+      { "label": "Data rate", "value": "17 Mbps" },
+      { "label": "Transmission range", "value": "≥ 30 km" },
+      { "label": "Integration", "value": "Standard drone interfaces" }
+    ]
+  },
+  "smartsat": {
+    "eyebrow": "02 / Orbital sensing",
+    "title": "SmartSat-X payload",
+    "lede": "An ultra-lightweight X-band phased array system engineered for small satellite and MicroSat integration.",
+    "body": "Its miniaturised form factor does not compromise on capability. SmartSat-X delivers multi-mode SAR imagery from orbit, with electronic beam steering and no mechanical components.",
+    "chips": [],
+    "image": { "src": "/assets/img/missions/smartsat-smallsats.jpg", "alt": "Small satellites released beside a space station solar array", "credit": "Small satellites in orbit. NASA", "width": 1600, "height": 600 },
+    "specs": [
+      { "label": "Mass", "value": "≤ 3 kg" },
+      { "label": "Technology", "value": "X-band phased array" },
+      { "label": "Modes", "value": "Strip / Spot / GMTI" },
+      { "label": "Platform", "value": "Small satellite / MicroSat" }
+    ]
+  },
+  "ground": {
+    "eyebrow": "03 / Autonomous ground force",
+    "title": "Robotics for the hard ground.",
+    "text": "Quadruped systems that extend tactical reach, reduce personnel exposure and deliver precision capability across complex terrain.",
+    "image": { "src": "/assets/img/robotics/quadruped-fleet.jpg", "alt": "Hengtai Raytech X30 and M20 quadruped robots deployed across rough industrial terrain", "width": 1600, "height": 600 },
+    "robots": [
+      {
+        "name": "X30",
+        "role": "Industrial flagship",
+        "text": "Base patrol, hazardous inspection, CBRN survey and precision engagement. Rated -20°C to +55°C and IP67, with LiDAR and stereo vision.",
+        "image": { "src": "/assets/img/robotics/x30.webp", "alt": "X30 quadruped robot with mounted payload", "width": 603, "height": 760 }
+      },
+      {
+        "name": "M20",
+        "role": "Wheel-leg hybrid",
+        "text": "Urban security, rapid perimeter response, infrastructure protection and contested logistics with dynamic mode switching.",
+        "image": { "src": "/assets/img/robotics/m20.webp", "alt": "M20 wheel-leg hybrid robot with mounted payload", "width": 422, "height": 760 }
+      }
+    ],
+    "specs": [
+      { "label": "Slope climbing", "value": "45°" },
+      { "label": "Optical zoom", "value": "10x" },
+      { "label": "Laser ranging", "value": "1,000 m" },
+      { "label": "Navigation", "value": "GPS-denied" },
+      { "label": "Operating range", "value": "-20 to +55°C" },
+      { "label": "Dust and water", "value": "IP67" }
+    ]
+  },
+  "integration": {
+    "eyebrow": "04 / Integration",
+    "title": "Fits the platforms you already fly.",
+    "text": "Payloads mount on standard interfaces and feed the ground control stations and command centres already in service.",
+    "platforms": [
+      { "title": "Airborne", "text": "DJI · ALLTECH · Custom UAS", "image": { "src": "/assets/img/missions/minisar-uas.jpg", "alt": "Unmanned aircraft on a runway", "width": 1600, "height": 600, "plain": false } },
+      { "title": "Orbital", "text": "Small satellite · MicroSat", "image": { "src": "/assets/img/missions/orbit-cubesats.jpg", "alt": "Small satellites in orbit above Earth", "width": 1600, "height": 600, "plain": false } },
+      { "title": "Ground", "text": "X30 · M20", "image": { "src": "/assets/img/robotics/quadruped-fleet.jpg", "alt": "X30 and M20 robots on rough ground", "width": 1600, "height": 600, "plain": true } },
+      { "title": "Data", "text": "Ground control · Command centres · AES256", "image": { "src": "/assets/img/operations.jpg", "alt": "Operators in a command centre", "width": 870, "height": 550, "plain": false } }
+    ],
+    "figures": [
+      { "title": "Imaging resolution", "value": "0.1 m", "count": "0.1", "suffix": " m", "text": "Fine enough to separate vehicles, vessels and structures at tactical scale." },
+      { "title": "Transmission range", "value": "30 km+", "count": "30", "suffix": " km+", "text": "Encrypted real-time links from platform to ground control." },
+      { "title": "Operating minimum", "value": "-20°C", "count": "-20", "suffix": "°C", "text": "Ground platforms rated from -20°C to +55°C." },
+      { "title": "Environmental rating", "value": "IP67", "count": "", "suffix": "", "text": "Sealed against dust and water for field deployment." }
+    ]
+  },
+  "applications": {
+    "eyebrow": "05 / Where capability works",
+    "title": "Built for national priorities.",
+    "text": "Collection, transmission and response, connected for the missions that matter most to Nigeria.",
+    "image": { "src": "/assets/img/missions/niger-delta.jpg", "alt": "Radar view of the Niger Delta, Nigeria", "width": 900, "height": 1134 },
+    "imageTitle": "Intelligence that survives the weather.",
+    "imageText": "From a tactical drone over the Niger Delta to a small satellite in orbit, one sovereign capability stack.",
+    "items": [
+      { "title": "Defence & intelligence", "text": "Persistent ISR, precision support and strategic asset monitoring." },
+      { "title": "Border & maritime", "text": "GMTI-enabled vessel and vehicle tracking at sovereign scale." },
+      { "title": "Disaster response", "text": "Flood mapping, dam assessment and search-and-rescue support." },
+      { "title": "Infrastructure", "text": "Long-term monitoring of pipelines, power networks and cities." },
+      { "title": "Environment", "text": "Deforestation, coastal erosion and agricultural health monitoring." }
+    ]
+  },
+  "cta": {
+    "eyebrow": "Next step",
+    "title": "Turn a requirement into an owned capability.",
+    "note": "Bring us the operational requirement. We will map sensing, ground and data systems to it, with local manufacture and training built in.",
+    "primary": { "label": "Discuss a mission", "href": "/contact.html" },
+    "secondary": { "label": "About Hengtai", "href": "/about.html" }
+  }
+}
