@@ -1,0 +1,174 @@
+{
+  "seo": {
+    "title": "About Hengtai Raytech | Nigerian Defence Industry Partner",
+    "description": "Hengtai Raytech is a DICON-aligned Nigerian defence manufacturer building local production, technology transfer and a skilled workforce for sovereign security."
+  },
+  "hero": {
+    "eyebrow": "About Hengtai Raytech",
+    "title": "Build here.\nKeep it here.",
+    "text": "We are a Nigerian defence industry partner building the technical depth, manufacturing capability and operational confidence that sovereignty requires.",
+    "image": {
+      "src": "/assets/img/about-satellite.jpg",
+      "alt": "Satellite in orbit above Earth",
+      "width": 1920,
+      "height": 1080
+    },
+    "mobileImage": {
+      "src": "/assets/img/about-satellite-960.jpg",
+      "width": 960,
+      "height": 1040
+    }
+  },
+  "position": {
+    "eyebrow": "Our position",
+    "statement": "We do not just deliver technology. We build capability that stays, grows and advances inside Nigeria.",
+    "columns": [
+      "Hengtai Raytech began as an equipment supplier and has repositioned as an original manufacturer. Our research and development partnerships are anchored inside Nigeria's defence industrial ecosystem, and our manufacturing footprint is domiciled within the country's military industrial complex.",
+      "That is a deliberate choice. It reflects a commitment to long-term Nigerian sovereign capability rather than short-term contract cycles."
+    ]
+  },
+  "glance": {
+    "eyebrow": "At a glance",
+    "title": "A Nigerian defence industry partner.",
+    "text": "We design, build and deploy integrated space and tactical surveillance systems, and we build the technical depth, manufacturing capability and operational confidence that sovereignty requires.",
+    "facts": [
+      {
+        "title": "Original manufacturer",
+        "text": "Repositioned from equipment supplier to OEM."
+      },
+      {
+        "title": "Made in Nigeria",
+        "text": "Manufacturing domiciled within the country's military industrial complex."
+      },
+      {
+        "title": "Air · Orbit · Ground",
+        "text": "Radar sensing, secure data links and autonomous ground platforms in one stack."
+      },
+      {
+        "title": "Abuja, Nigeria",
+        "text": "Working with government agencies, defence institutions and industrial partners."
+      }
+    ]
+  },
+  "pillars": {
+    "eyebrow": "What we commit to",
+    "title": "Three pillars. One direction.",
+    "text": "Every engagement is measured by what Nigeria can operate, maintain and develop after delivery.",
+    "cards": [
+      {
+        "label": "Manufacture",
+        "title": "Local manufacture",
+        "text": "Platforms including unmanned aerial systems, quadruped robotics and SAR payload integration are produced and assembled in Nigeria.",
+        "image": {
+          "src": "/assets/img/robotics/quadruped-fleet.jpg",
+          "alt": "X30 and M20 robots built for field deployment",
+          "credit": "",
+          "width": 1600,
+          "height": 600,
+          "plain": true
+        }
+      },
+      {
+        "label": "Transfer",
+        "title": "Technology transfer",
+        "text": "Active international research partnerships create a route to joint R&D, co-development and knowledge that remains with local teams.",
+        "image": {
+          "src": "/assets/img/missions/planning-ground-station.jpg",
+          "alt": "Large ground station antenna",
+          "credit": "Ground station antenna. NASA/JPL-Caltech",
+          "width": 1600,
+          "height": 600,
+          "plain": false
+        }
+      },
+      {
+        "label": "People",
+        "title": "Workforce development",
+        "text": "Nigerian engineers, technicians and operators sit at the centre of our delivery model, with training built into every engagement.",
+        "image": {
+          "src": "/assets/img/operations.jpg",
+          "alt": "Engineers and operators in a control room",
+          "credit": "",
+          "width": 1600,
+          "height": 600,
+          "plain": false
+        }
+      }
+    ]
+  },
+  "dicon": {
+    "eyebrow": "The DICON alignment",
+    "title": "From procurement to production.",
+    "text": "The Defence Industries Corporation of Nigeria exists to build a national defence industrial base that reduces import dependency and anchors sovereign military production within the country's borders. Hengtai Raytech's direction is aligned with that mandate.",
+    "image": {
+      "src": "/assets/img/missions/niger-delta.jpg",
+      "alt": "Radar view of the Niger Delta, Nigeria",
+      "credit": "",
+      "width": 900,
+      "height": 1134,
+      "plain": true
+    },
+    "tiles": [
+      {
+        "title": "The capital",
+        "value": "Stays.",
+        "text": "When an agency procures from Hengtai Raytech, the capital stays in Nigeria."
+      },
+      {
+        "title": "The jobs",
+        "value": "Stay.",
+        "text": "Production and assembly roles are created inside the country."
+      },
+      {
+        "title": "The knowledge",
+        "value": "Stays.",
+        "text": "Technical knowledge remains with Nigerian teams after delivery."
+      },
+      {
+        "title": "The capability",
+        "value": "Grows.",
+        "text": "Each engagement adds to what the nation can build next."
+      }
+    ]
+  },
+  "engage": {
+    "eyebrow": "Ways to engage",
+    "title": "Four ways to build with us.",
+    "text": "Every route ends in the same place: capability that Nigeria can operate, maintain and develop after delivery.",
+    "cards": [
+      {
+        "label": "Acquire",
+        "title": "Procurement",
+        "text": "MiniSAR, SmartSat-X, X30 and M20 systems, produced and assembled in Nigeria and delivered with training."
+      },
+      {
+        "label": "Produce",
+        "title": "Co-production",
+        "text": "Manufacture and integrate platforms with us inside Nigeria's defence industrial base."
+      },
+      {
+        "label": "Develop",
+        "title": "Joint R&D",
+        "text": "Co-develop sensing and autonomy through our international research partnerships, with the knowledge kept locally."
+      },
+      {
+        "label": "Train",
+        "title": "Workforce development",
+        "text": "Build the engineers, technicians and operators who run, maintain and advance the systems."
+      }
+    ]
+  },
+  "cta": {
+    "eyebrow": "Work with us",
+    "title": "Let's build the next layer of Nigerian capability.",
+    "note": "Procurement, co-production, research collaboration or workforce development: every conversation starts with the mission.",
+    "primary": {
+      "label": "Meet our team",
+      "href": "/contact.html"
+    },
+    "secondary": {
+      "label": "Our technology",
+      "href": "/service.html"
+    }
+  }
+}

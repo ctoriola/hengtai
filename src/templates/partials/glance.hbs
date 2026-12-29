@@ -1,0 +1,12 @@
+      <div class="intro pad">
+        <div>
+          <p class="eyebrow fade">{{block.eyebrow}}</p>
+          <h2 class="title reveal">{{br block.title}}</h2>
+        </div>
+        <p class="lede fade">{{block.text}}</p>
+      </div>
+      <div class="glance">
+{{#each block.facts}}
+        <div class="glance__item fade"><b>{{num @index}}</b><strong>{{title}}</strong><p>{{text}}</p></div>
+{{/each}}
+      </div>

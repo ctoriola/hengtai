@@ -1,0 +1,138 @@
+  <!-- Hero -->
+  <section class="band band--signal hero hero--short hero--video" data-header="signal">
+    <div class="hero-video">
+      <video muted loop playsinline preload="none" poster="{{hero.video.poster}}" width="1280" height="720" aria-label="{{hero.video.label}}">
+{{#if hero.video.mobile}}
+        <source src="{{hero.video.mobile}}" type="video/mp4" media="(max-width: 960px)">
+{{/if}}
+{{#if hero.video.webm}}
+        <source src="{{hero.video.webm}}" type="video/webm">
+{{/if}}
+        <source src="{{hero.video.mp4}}" type="video/mp4">
+      </video>
+    </div>
+    <div class="frame">
+      <button class="video-toggle" type="button" aria-pressed="false" hidden>Pause video</button>
+      <div class="hero__body pad">
+        <p class="eyebrow fade">{{hero.eyebrow}}</p>
+        <h1 class="display reveal">{{br hero.title}}</h1>
+        <p class="lede fade">{{hero.text}}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- In-page navigation -->
+  <nav class="subnav" aria-label="Technology sections">
+    <div class="frame">
+      <span class="subnav__label">{{subnav.label}}</span>
+      <a href="#minisar"><b>01</b>{{subnav.minisar}}</a>
+      <a href="#smartsat"><b>02</b>{{subnav.smartsat}}</a>
+      <a href="#ground"><b>03</b>{{subnav.ground}}</a>
+      <a href="#integration"><b>04</b>{{subnav.integration}}</a>
+      <a href="#applications"><b>05</b>{{subnav.applications}}</a>
+{{#if $site.brochure.file}}
+      <a class="subnav__dl nav__dl" href="{{$site.brochure.file}}" download>Brochure</a>
+{{/if}}
+    </div>
+  </nav>
+
+  <!-- MiniSAR -->
+  <section class="band band--blush" data-header="blush" id="minisar" data-spy>
+    <div class="frame">
+{{> system sys=minisar}}
+    </div>
+  </section>
+
+  <!-- SmartSat-X -->
+  <section class="band band--ink" data-header="ink" id="smartsat" data-spy>
+    <div class="frame">
+{{> system sys=smartsat ink=true}}
+    </div>
+  </section>
+
+  <!-- Ground robotics -->
+  <section class="band band--soft" data-header="signal" id="ground" data-spy>
+    <div class="frame pad">
+      <div class="head-block">
+        <p class="eyebrow fade">{{ground.eyebrow}}</p>
+        <h2 class="title reveal">{{br ground.title}}</h2>
+        <p class="lede fade">{{ground.text}}</p>
+      </div>
+{{#if ground.image.src}}
+      <figure class="fleet fade">
+        <img src="{{ground.image.src}}" alt="{{ground.image.alt}}" loading="lazy" width="{{ground.image.width}}" height="{{ground.image.height}}">
+      </figure>
+{{/if}}
+      <div class="bots">
+{{#each ground.robots}}
+        <article class="bot fade">
+          <div class="bot__bar"><h3>{{name}}</h3><span>{{role}}</span></div>
+          <div class="bot__media"><img src="{{image.src}}" alt="{{image.alt}}" loading="lazy" width="{{image.width}}" height="{{image.height}}"></div>
+          <p>{{text}}</p>
+        </article>
+{{/each}}
+      </div>
+      <dl class="spec fade">
+{{#each ground.specs}}
+        <div><dt>{{label}}</dt><dd>{{value}}</dd></div>
+{{/each}}
+      </dl>
+      <div class="after-cards"></div>
+    </div>
+  </section>
+
+  <!-- Integration -->
+  <section class="band band--ink" data-header="ink" id="integration" data-spy>
+    <div class="frame">
+      <div class="intro pad">
+        <div>
+          <p class="eyebrow fade">{{integration.eyebrow}}</p>
+          <h2 class="title reveal">{{br integration.title}}</h2>
+        </div>
+        <p class="lede fade">{{integration.text}}</p>
+      </div>
+      <div class="platforms">
+{{#each integration.platforms}}
+        <div class="platform fade">
+          <figure class="duo{{#if image.plain}} duo--plain{{/if}}"><img src="{{image.src}}" alt="{{image.alt}}" loading="lazy" width="{{image.width}}" height="{{image.height}}"></figure>
+          <div class="platform__label"><h3><i>{{num @index}}</i>{{title}}</h3><p>{{text}}</p></div>
+        </div>
+{{/each}}
+      </div>
+      <div class="stats">
+{{#each integration.figures}}
+        <div class="stat fade"><span class="stat__num"{{#if count}} data-count="{{count}}" data-suffix="{{suffix}}"{{/if}}>{{value}}</span><h3>{{title}}</h3><p>{{text}}</p></div>
+{{/each}}
+      </div>
+    </div>
+  </section>
+
+  <!-- Applications -->
+  <section class="band band--blush" data-header="blush" id="applications" data-spy>
+    <div class="frame">
+      <div class="apps">
+        <div class="apps__media">
+          <figure class="apps__sticky" style="margin:0">
+            <img src="{{applications.image.src}}" alt="{{applications.image.alt}}" loading="lazy" width="{{applications.image.width}}" height="{{applications.image.height}}">
+            <figcaption class="apps__caption"><h3>{{br applications.imageTitle}}</h3><p>{{applications.imageText}}</p></figcaption>
+          </figure>
+        </div>
+        <div>
+          <div class="head-block pad">
+            <p class="eyebrow fade">{{applications.eyebrow}}</p>
+            <h2 class="title reveal">{{br applications.title}}</h2>
+            <p class="lede fade">{{applications.text}}</p>
+          </div>
+          <div class="rows">
+{{#each applications.items}}
+            <div class="row"><b>{{num @index}}</b><h3>{{title}}</h3><p>{{text}}</p></div>
+{{/each}}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+{{> dossier tone="ink"}}
+
+{{> cta}}

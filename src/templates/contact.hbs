@@ -1,0 +1,102 @@
+  <!-- Hero -->
+  <section class="band band--signal hero hero--short hero--radar" data-header="signal">
+    <div class="frame">
+      <div class="hero__visual" aria-hidden="true">
+        <svg class="globe" viewBox="0 0 600 600" fill="none" stroke="#051230">
+          <circle cx="300" cy="300" r="250" fill="#2a80d4" stroke-width="2"/>
+          <circle cx="300" cy="300" r="190" stroke-width="1.5" stroke-dasharray="3 7"/>
+          <circle cx="300" cy="300" r="125" stroke-width="1.5"/>
+          <circle cx="300" cy="300" r="60" stroke-width="1.5" stroke-dasharray="3 7"/>
+          <path d="M50 300 H550 M300 50 V550" stroke-width="1" stroke-opacity=".5"/>
+          <g class="orbit">
+            <path d="M300 300 L300 50 A250 250 0 0 1 477 123 Z" fill="#051230" fill-opacity=".35" stroke="none"/>
+            <path d="M300 300 L300 50" stroke-width="2"/>
+          </g>
+          <circle cx="410" cy="200" r="8" fill="#051230"/>
+          <circle cx="210" cy="390" r="6" fill="#051230"/>
+          <circle cx="380" cy="420" r="5" fill="#051230"/>
+        </svg>
+      </div>
+      <div class="hero__body pad">
+        <p class="eyebrow fade">{{hero.eyebrow}}</p>
+        <h1 class="display reveal">{{br hero.title}}</h1>
+        <p class="lede fade">{{hero.text}}</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact + form -->
+  <section class="band band--blush" data-header="blush">
+    <div class="frame">
+      <div class="contact">
+        <div class="contact__info">
+          <div>
+            <p class="eyebrow fade">{{dialogue.eyebrow}}</p>
+            <h2 class="title reveal">{{br dialogue.title}}</h2>
+            <p class="lede fade">{{dialogue.text}}</p>
+          </div>
+          <dl class="fade" style="display:grid;gap:22px;margin:0">
+            <div><dt>General enquiries</dt><dd><a href="mailto:{{$site.contact.email}}">{{$site.contact.email}}</a></dd></div>
+{{#if $site.contact.phones.length}}
+            <div><dt>Telephone</dt>{{#each $site.contact.phones}}<dd><a href="{{tel this}}">{{this}}</a></dd>{{/each}}</div>
+{{/if}}
+            <div><dt>Location</dt><dd>{{$site.contact.location}}</dd></div>
+            <div><dt>Web</dt><dd><a href="{{$site.url}}/">{{webHost}}</a></dd></div>
+          </dl>
+          <div class="fade">
+            <p class="eyebrow" style="margin-bottom:12px">{{dialogue.chipsLabel}}</p>
+            <div class="chips">{{#each dialogue.chips}}<span class="chip">{{this}}</span>{{/each}}</div>
+          </div>
+        </div>
+        <form class="form" id="enquiry" action="/api/enquiry" method="post" data-email="{{$site.contact.email}}" data-success-title="{{$site.enquiry.successTitle}}" data-success-text="{{$site.enquiry.successText}}">
+          <div class="form__bar"><span>{{form.bar}}</span><span>/ 01</span></div>
+          <div class="two">
+            <label>Name<input name="name" type="text" placeholder="Your full name" autocomplete="name" maxlength="120" required></label>
+            <label>Organisation<input name="organisation" type="text" placeholder="Agency or company" autocomplete="organization" maxlength="160" required></label>
+          </div>
+          <label>Work email<input name="email" type="email" placeholder="you@organisation.gov.ng" autocomplete="email" maxlength="200" required></label>
+          <label>I am interested in
+            <select name="interest" required>
+              <option value="" disabled selected>Choose an area</option>
+{{#each $site.enquiry.interests}}
+              <option>{{this}}</option>
+{{/each}}
+            </select>
+          </label>
+          <label>Way to engage
+            <select name="engagement" required>
+              <option value="" disabled selected>Choose a route</option>
+{{#each $site.enquiry.engagements}}
+              <option>{{this}}</option>
+{{/each}}
+            </select>
+          </label>
+          <label>Mission requirements<textarea name="message" placeholder="{{form.messagePlaceholder}}" maxlength="5000"></textarea></label>
+          <div class="form__trap" aria-hidden="true"><label>Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+          <input type="hidden" name="started" value="">
+          <p class="form__status" role="status" aria-live="polite" hidden></p>
+          <div><button class="btn btn--signal" type="submit">{{form.button}}</button></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- What happens next -->
+  <section class="band band--ink" data-header="ink">
+    <div class="frame">
+      <div class="head-block pad">
+        <p class="eyebrow fade">{{next.eyebrow}}</p>
+        <h2 class="title reveal">{{br next.title}}</h2>
+      </div>
+      <div class="rows">
+{{#each next.steps}}
+        <div class="row"><b>{{num @index}}</b><h3>{{title}}</h3><p>{{text}}</p></div>
+{{/each}}
+      </div>
+      <div style="height:120px"></div>
+    </div>
+  </section>
+
+{{> dossier tone="blush"}}
+
+{{> cta}}

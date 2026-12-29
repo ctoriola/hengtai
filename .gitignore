@@ -1,2 +1,8 @@
 brand/source/fonts/
 __pycache__/
+node_modules/
+dist/
+.env
+.env.local
+.cms-local/
+lib/server/bundle.gen.js

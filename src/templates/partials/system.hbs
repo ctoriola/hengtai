@@ -1,0 +1,24 @@
+      <div class="system">
+        <div class="system__copy">
+          <p class="eyebrow fade">{{sys.eyebrow}}</p>
+          <h2 class="title reveal">{{br sys.title}}</h2>
+          <p class="lede fade">{{sys.lede}}</p>
+          <p class="fade"{{#if ink}} style="color:var(--blush)"{{/if}}>{{sys.body}}</p>
+{{#if sys.chips.length}}
+          <div class="specs fade" style="margin-top:28px">{{#each sys.chips}}<span class="chip">{{this}}</span>{{/each}}</div>
+{{/if}}
+        </div>
+        <div class="system__aside">
+          <figure class="system__art system__art--photo">
+            <img src="{{sys.image.src}}" alt="{{sys.image.alt}}" loading="lazy" width="{{sys.image.width}}" height="{{sys.image.height}}">
+{{#if sys.image.credit}}
+            <figcaption class="credit">{{sys.image.credit}}</figcaption>
+{{/if}}
+          </figure>
+          <dl class="spec">
+{{#each sys.specs}}
+            <div><dt>{{label}}</dt><dd>{{value}}</dd></div>
+{{/each}}
+          </dl>
+        </div>
+      </div>

@@ -1,0 +1,51 @@
+  <article class="article">
+    <header class="band band--signal hero hero--short hero--article" data-header="signal">
+      <div class="frame">
+        <div class="hero__body pad">
+          <p class="eyebrow fade"><a href="/news.html">{{$site.news.navLabel}}</a> · <time datetime="{{date post.date "iso"}}">{{date post.date}}</time>{{#if post.tag}} · {{post.tag}}{{/if}}</p>
+          <h1 class="display display--article reveal">{{br post.title}}</h1>
+          {{#if post.summary}}<p class="lede fade">{{post.summary}}</p>{{/if}}
+        </div>
+      </div>
+    </header>
+
+    <div class="band band--blush" data-header="blush">
+      <div class="frame">
+{{#if post.cover.src}}
+        <figure class="article__cover duo{{#if post.cover.plain}} duo--plain{{/if}}"><img src="{{post.cover.src}}" alt="{{post.cover.alt}}"{{#if post.cover.width}} width="{{post.cover.width}}" height="{{post.cover.height}}"{{/if}} fetchpriority="high">{{#if post.cover.credit}}<figcaption class="credit">{{post.cover.credit}}</figcaption>{{/if}}</figure>
+{{/if}}
+        <div class="article__grid">
+          <aside class="article__aside">
+{{#if post.author}}
+            <p><span>Written by</span>{{post.author}}</p>
+{{/if}}
+            <p><span>Published</span>{{date post.date}}</p>
+{{#if post.updated}}
+            <p><span>Updated</span>{{date post.updated}}</p>
+{{/if}}
+            <p class="article__share"><span>Share</span><a href="https://www.linkedin.com/sharing/share-offsite/?url={{canonical}}" target="_blank" rel="noopener">LinkedIn</a><a href="https://x.com/intent/post?url={{canonical}}" target="_blank" rel="noopener">X</a><a href="mailto:?subject={{post.title}}&amp;body={{canonical}}">Email</a></p>
+          </aside>
+          <div class="prose">
+{{markdown post.body}}
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+{{#if more.length}}
+  <section class="band band--blush" data-header="blush" style="border-top:1px solid var(--ink)">
+    <div class="frame">
+      <div class="intro pad">
+        <div>
+          <p class="eyebrow fade">Keep reading</p>
+          <h2 class="title reveal">More news.</h2>
+        </div>
+        <div class="btns fade" style="margin:0"><a class="btn btn--line" href="/news.html">All news</a></div>
+      </div>
+{{> news-grid posts=more}}
+    </div>
+  </section>
+{{/if}}
+
+{{> dossier tone="ink"}}

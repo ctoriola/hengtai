@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{seo.title}}</title>
+{{#if (or page.noindex preview)}}
+  <meta name="robots" content="noindex">
+{{else}}
+  <meta name="description" content="{{seo.description}}">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="{{canonical}}">
+  <meta property="og:type" content="{{#if (eq page.type "NewsArticle")}}article{{else}}website{{/if}}">
+  <meta property="og:site_name" content="{{site.name}}">
+  <meta property="og:locale" content="en_NG">
+  <meta property="og:title" content="{{seo.title}}">
+  <meta property="og:description" content="{{seo.description}}">
+  <meta property="og:url" content="{{canonical}}">
+  <meta property="og:image" content="{{ogImage}}">
+{{#unless post}}
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+{{/unless}}
+  <meta property="og:image:alt" content="{{#if post.cover.alt}}{{post.cover.alt}}{{else}}{{site.social.imageAlt}}{{/if}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{seo.title}}">
+  <meta name="twitter:description" content="{{seo.description}}">
+  <meta name="twitter:image" content="{{ogImage}}">
+{{/if}}
+{{#if (eq page.nav "home")}}
+  <link rel="preload" as="image" href="/assets/img/earth.png" imagesrcset="/assets/img/earth-700.png 700w, /assets/img/earth.png 1400w" imagesizes="(max-width: 960px) 117vw, min(115vh, 1125px)" fetchpriority="high">
+{{/if}}
+{{#if jsonld}}
+  <script type="application/ld+json">
+{{json jsonld}}
+</script>
+{{/if}}
+  <meta name="theme-color" content="#0368c8">
+  <link rel="preload" href="/assets/fonts/stack-sans-notch-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+{{#if hasNews}}
+  <link rel="alternate" type="application/rss+xml" title="{{site.name}} news" href="/news/feed.xml">
+{{/if}}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+{{> header}}
+
+<main id="main">
+{{body}}
+</main>
+
+{{> footer}}
+
+<script src="/assets/js/main.js" defer></script>
+{{#if preview}}
+<script src="/admin/preview-guard.js"></script>
+{{/if}}
+</body>
+</html>

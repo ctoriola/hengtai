@@ -1,0 +1,16 @@
+{
+  "name": "hengtai-raytech-site",
+  "private": true,
+  "type": "module",
+  "description": "Hengtai Raytech website and CMS",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/dev.mjs",
+    "test": "node scripts/build.mjs && node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "handlebars": "^4.7.8",
+    "marked": "^15.0.0"
+  }
+}

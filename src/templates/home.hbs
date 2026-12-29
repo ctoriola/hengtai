@@ -1,0 +1,218 @@
+
+  <!-- Hero -->
+  <section class="band band--signal hero" data-header="signal">
+    <div class="planet" aria-hidden="true">
+      <img class="planet__earth" src="/assets/img/earth.png" srcset="/assets/img/earth-700.png 700w, /assets/img/earth.png 1400w" sizes="(max-width: 960px) 117vw, min(115vh, 1125px)" alt="" width="1400" height="1400" fetchpriority="high">
+      <svg class="planet__orbit" viewBox="0 0 600 600">
+        <g class="orbit">
+          <circle cx="300" cy="300" r="292" fill="none" stroke="#051230" stroke-opacity=".55" stroke-width=".8" stroke-dasharray="2 6"/>
+          <g transform="translate(300 8) scale(.8)">
+            <rect x="-26" y="-6" width="18" height="12" fill="#051230"/>
+            <rect x="8" y="-6" width="18" height="12" fill="#051230"/>
+            <rect x="-7" y="-9" width="14" height="18" fill="#eef4fb" stroke="#051230" stroke-width="2"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="frame">
+      <p class="hero__note">{{br hero.note}}</p>
+      <div class="hero__body pad">
+        <p class="eyebrow fade">{{hero.eyebrow}}</p>
+        <h1 class="display reveal">{{br hero.title}}</h1>
+        <p class="lede fade">{{hero.text}}</p>
+        <div class="btns fade">
+          <a class="btn" href="{{hero.primary.href}}">{{hero.primary.label}}</a>
+          <a class="btn btn--line" href="{{hero.secondary.href}}">{{hero.secondary.label}}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Capability marquee -->
+  <div class="strip" data-header="ink">
+    <div class="frame">
+      <p class="strip__label">{{marquee.label}}</p>
+      <div class="marquee">
+        <div class="marquee__track">
+{{#each marquee.items}}
+          <span class="marquee__item">{{this}}</span>
+{{/each}}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Who we are, at a glance -->
+  <section class="band band--blush" data-header="blush">
+    <div class="frame">
+{{> glance block=intro}}
+    </div>
+  </section>
+
+  <!-- The sovereign advantage -->
+  <section class="band band--blush" data-header="blush" style="border-top:1px solid var(--ink)">
+    <div class="frame pad">
+      <div class="head-block">
+        <p class="eyebrow fade">{{advantage.eyebrow}}</p>
+        <h2 class="title reveal">{{br advantage.title}}</h2>
+        <p class="lede fade">{{advantage.text}}</p>
+      </div>
+      <div class="cards">
+{{#each advantage.cards}}
+        <article class="card{{#if image.src}} card--media{{/if}} fade">
+          <div class="card__bar"><b>{{num @index}}</b><span>{{label}}</span></div>
+{{#if image.src}}
+          {{> figure class="card__media" image=image}}
+{{/if}}
+          <div class="card__body">
+            <h3>{{title}}</h3>
+            <p>{{text}}</p>
+          </div>
+        </article>
+{{/each}}
+      </div>
+      <div class="after-cards fade"><a class="btn" href="{{advantage.button.href}}">{{advantage.button.label}}</a></div>
+    </div>
+  </section>
+
+  <!-- How a mission runs -->
+  <section class="band band--ink" data-header="ink">
+    <div class="frame">
+      <div class="head-block pad">
+        <p class="eyebrow fade">{{mission.eyebrow}}</p>
+        <h2 class="title reveal">{{br mission.title}}</h2>
+        <p class="lede fade">{{mission.text}}</p>
+      </div>
+
+      <div class="steps">
+{{#each mission.steps}}
+{{#unless @first}}
+        <div class="steps-gap"></div>
+{{/unless}}
+        <article class="step">
+          <figure class="step__art step__art--photo">
+            <img src="{{image.src}}" alt="{{image.alt}}" loading="lazy" width="{{image.width}}" height="{{image.height}}">
+{{#if image.credit}}
+            <figcaption class="credit">{{image.credit}}</figcaption>
+{{/if}}
+          </figure>
+          <div class="step__row">
+            <div class="step__name"><b>{{num @index}}</b><h3>{{title}}</h3></div>
+            <p class="step__desc">{{text}}</p>
+          </div>
+        </article>
+{{/each}}
+      </div>
+
+      <div class="head-block pad">
+        <p class="eyebrow fade">{{weather.eyebrow}}</p>
+        <h2 class="title reveal">{{br weather.title}}</h2>
+        <p class="lede fade">{{weather.text}}</p>
+      </div>
+      <div class="split">
+        <div class="split__media">
+          <img src="{{weather.image.src}}" alt="{{weather.image.alt}}" loading="lazy" width="{{weather.image.width}}" height="{{weather.image.height}}">
+        </div>
+{{> tiles tiles=weather.figures}}
+      </div>
+      <div class="pad" style="padding-top:48px;padding-bottom:120px">
+        <a class="btn btn--signal fade" href="{{weather.button.href}}">{{weather.button.label}}</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Systems, stacked panels -->
+{{#each systems}}
+  <section class="feature feature--{{pick @index "a" "b" "c"}} band band--{{pick @index "soft" "signal" "blush"}}" data-header="{{pick @index "signal" "signal" "blush"}}">
+    <div class="frame">
+      <div class="feature__top"><p class="eyebrow">{{eyebrow}}</p></div>
+{{#if image.src}}
+      {{> figure class="feature__media" image=image tag=tag}}
+{{/if}}
+      <div class="feature__mid">
+        <h2>{{br title}}</h2>
+        <div><p>{{text}}</p>{{#if link.label}}<a class="feature__more" href="{{link.href}}">{{link.label}}</a>{{/if}}</div>
+      </div>
+      <div class="feature__bottom">
+        <div class="specs">{{#each chips}}<span class="chip">{{this}}</span>{{/each}}</div>
+        <p class="feature__note">{{note}}</p>
+      </div>
+    </div>
+  </section>
+{{/each}}
+
+  <!-- Commitment -->
+  <section class="band band--blush" data-header="blush" style="position:relative;z-index:4">
+    <div class="frame">
+      <div class="statement">
+        <p class="eyebrow fade">{{commitment.eyebrow}}</p>
+        <p class="big reveal">{{br commitment.text}}</p>
+        <div class="btns fade"><a class="btn" href="{{commitment.button.href}}">{{commitment.button.label}}</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Integrates with -->
+  <section class="band band--ink" data-header="ink" style="position:relative;z-index:4">
+    <div class="frame">
+      <div class="stack">
+        <div class="stack__intro pad">
+          <p class="eyebrow fade">{{integration.eyebrow}}</p>
+          <h2 class="title reveal">{{br integration.title}}</h2>
+          <p class="lede fade">{{integration.text}}</p>
+          <div class="btns fade"><a class="btn btn--signal" href="{{integration.button.href}}">{{integration.button.label}}</a></div>
+        </div>
+        <div class="stack__groups">
+{{#each integration.groups}}
+          <div class="group fade"><div class="group__head"><i></i>{{title}}</div><div class="group__items">{{#each items}}<span>{{this}}</span>{{/each}}</div></div>
+{{/each}}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="band band--signal" data-header="signal" style="position:relative;z-index:4">
+    <div class="frame">
+      <div style="height:80px"></div>
+      <div class="faq">
+        <div class="faq__intro">
+{{#if faq.image.src}}
+          {{> figure class="faq__media" image=faq.image}}
+{{/if}}
+          <p class="eyebrow">{{faq.eyebrow}}</p>
+          <h2 class="title reveal">{{br faq.title}}</h2>
+          <p class="lede">{{faq.text}}</p>
+          <div class="btns"><a class="btn" href="{{faq.button.href}}">{{faq.button.label}}</a></div>
+        </div>
+        <div class="faq__list">
+{{#each faq.items}}
+          <details class="qa"{{#if @first}} open{{/if}}>
+            <summary>{{question}}<i></i></summary>
+            <p class="qa__a">{{answer}}</p>
+          </details>
+{{/each}}
+        </div>
+      </div>
+    </div>
+  </section>
+
+{{#if latest.length}}
+  <!-- Latest news -->
+  <section class="band band--blush" data-header="blush" style="position:relative;z-index:4">
+    <div class="frame">
+      <div class="intro pad">
+        <div>
+          <p class="eyebrow fade">{{$site.news.eyebrow}}</p>
+          <h2 class="title reveal">Latest from the team.</h2>
+        </div>
+        <div class="btns fade" style="margin:0"><a class="btn btn--line" href="/news.html">All news</a></div>
+      </div>
+{{> news-grid posts=latest}}
+    </div>
+  </section>
+{{/if}}
+
+{{> dossier tone="ink" lift=true}}
+
+{{> cta lift=true}}

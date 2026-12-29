@@ -1,0 +1,63 @@
+{
+  "seo": {
+    "title": "Contact Hengtai Raytech | Defence Partnerships in Abuja",
+    "description": "Talk to Hengtai Raytech in Abuja, Nigeria about procurement, co-production, joint R&D or workforce development for MiniSAR, SmartSat-X and ground robotics."
+  },
+  "hero": {
+    "eyebrow": "Partner with us",
+    "title": "Build sovereign\ncapability.",
+    "text": "Hengtai Raytech works with government agencies, defence institutions and industrial partners who need control over the systems they depend on."
+  },
+  "dialogue": {
+    "eyebrow": "Open a dialogue",
+    "title": "Bring us the mission.",
+    "text": "Reach out to start a conversation on procurement, co-production, research collaboration or workforce development.",
+    "chipsLabel": "Engagements",
+    "chips": [
+      "Procurement",
+      "Co-production",
+      "Joint R&D",
+      "Workforce development"
+    ]
+  },
+  "form": {
+    "bar": "Project brief",
+    "button": "Send enquiry",
+    "messagePlaceholder": "Tell us what you need to see, know or act on."
+  },
+  "next": {
+    "eyebrow": "A serious conversation starts here",
+    "title": "What happens next?",
+    "steps": [
+      {
+        "title": "Listen",
+        "text": "We understand the operational requirement, decision environment and existing systems."
+      },
+      {
+        "title": "Map",
+        "text": "We identify the right combination of sensing, ground and data capabilities."
+      },
+      {
+        "title": "Build",
+        "text": "We define a delivery path that includes local manufacture, transfer and training."
+      },
+      {
+        "title": "Advance",
+        "text": "We stay engaged beyond deployment to strengthen the capability over time."
+      }
+    ]
+  },
+  "cta": {
+    "eyebrow": "Together",
+    "title": "The next layer of capability is built together.",
+    "note": "Prefer email? Write to partnerships@hengtairaytech.com and the team will respond directly.",
+    "primary": {
+      "label": "Email our team",
+      "href": "mailto:partnerships@hengtairaytech.com"
+    },
+    "secondary": {
+      "label": "Our technology",
+      "href": "/service.html"
+    }
+  }
+}
